@@ -38,7 +38,7 @@ The input check compares the included grids with their recorded checksums. The r
 python analysis/reproduce_results.py --output outputs/paper-statistics
 ```
 
-This reads the recorded outcomes and reproduces the CPU-budget comparisons, final-route comparisons, cross-objective results and S6 decompositions. It does not run a new optimisation. The six CSV outputs under `outputs/paper-statistics/data/` correspond to the publication files in `data/results/tables/`. Use a new output directory for each invocation. [Data definitions and paper correspondence](docs/DATA_GUIDE.md).
+This command uses the recorded runs to reproduce the CPU-budget comparisons, final-route and cross-objective results, S6 decompositions, and the sway and surge sensitivity analysis in Supplementary Section S2.3. The eight CSVs under `outputs/paper-statistics/data/` correspond to files of the same name in `data/results/tables/`. Use a new output directory for each invocation. [Data definitions and paper correspondence](docs/DATA_GUIDE.md).
 
 ## Run a route search
 

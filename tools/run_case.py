@@ -52,7 +52,8 @@ def run_job(job,output,cache_path=None,smoke=False,cold=False,smoke_millis=1000)
     job=dict(job)
     if smoke:job.update(population=2,iterations=1,work=1000,millis=smoke_millis)
     scene=next(x for x in json.loads((ROOT/'config/environment_inventory.json').read_text('utf-8')) if x['scenario_id']==job['scene'])
-    out=Path(output).resolve()
+    # Python 3.9 on Windows can leave a relative path when its parent is missing.
+    out=Path(output).absolute().resolve()
     if any(out.is_relative_to(ROOT/name) for name in ('data','config','src','.git')):
         raise RuntimeError('Choose an output directory outside the source, configuration and published data directories')
     if out.exists():raise RuntimeError('Output directory already exists; use a new directory')
@@ -75,7 +76,7 @@ def run_job(job,output,cache_path=None,smoke=False,cold=False,smoke_millis=1000)
     os.chdir(ROOT)
     sys.path.insert(0,str(ROOT/'src/main/python'))
     from navigation_safety.unified_response import SafetyFunction
-    cache=Path(cache_path).resolve() if cache_path else out/'responses.sqlite3'
+    cache=Path(cache_path).absolute().resolve() if cache_path else out/'responses.sqlite3'
     if any(cache.is_relative_to(ROOT/name) for name in ('data','config','src','.git')):raise RuntimeError('Cache must be outside published inputs')
     cache.parent.mkdir(parents=True,exist_ok=True)
     cache_existed=cache.exists()

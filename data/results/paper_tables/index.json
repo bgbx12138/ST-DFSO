@@ -2,7 +2,7 @@
   {
     "table": "Table 1",
     "file": "data/results/paper_tables/main_table_1.csv",
-    "caption": "Table 1. ST-DFSO performance at 60 CPU s relative to the comparison algorithms."
+    "caption": "Table 1. ST-DFSO performance at 60 s of CPU time relative to the comparison algorithms."
   },
   {
     "table": "Table 2",

@@ -37,6 +37,17 @@ def collect(output):
         assert not obs['improvements']
         points=[dict(cost=report['external_cost'],checkpoint='validated_process_completion',full_job_cpu_upper_seconds=cost['process_tree_cpu_seconds'],full_job_cpu_lower_seconds=cost['process_tree_cpu_seconds'])]
         curve=dict(search_started=False,full_job_points=points)
+    # Java captures this timestamp after evaluating the initial route, before
+    # entering the search. Include its paid cost even if the search never starts.
+    before = clock['before']
+    guard = clock['clock_resolution_guard_ns']
+    assert guard == 2000000 and clock['pid'] == cost['pid']
+    assert before['nano_before'] <= before['nano_after']
+    lower, upper = cpu_curve.bracket(timeline, before['nano_before'] - guard,
+                                    before['nano_after'] + guard)
+    assert 0 <= lower <= upper <= points[0]['full_job_cpu_upper_seconds']
+    points.insert(0, dict(checkpoint='paid_initial_route', cost=report['seed_cost'],
+                          full_job_cpu_lower_seconds=lower, full_job_cpu_upper_seconds=upper))
     ends={}
     for cap in (60,10,30,120):
         eligible=[p for p in points if p['full_job_cpu_upper_seconds']<=cap]
@@ -49,7 +60,12 @@ def collect(output):
         distance=audit['distance_nm']
         assert math.isfinite(distance) and distance>0
         return dict(five_goal_values=values,distance_n_mile=distance,route_complete=True,route_practical=True)
+    final = metrics(report['audit'])
+    components = report['audit']['channel_exposure_partial']
+    assert len(components) == 4 and all(math.isfinite(x) and x >= 0 for x in components)
+    assert math.isclose(sum(components), final['five_goal_values']['SAFETY_EXPOSURE'], rel_tol=1e-10)
+    final['motion_exposure_by_component'] = dict(zip(('roll', 'yaw', 'sway', 'surge'), components))
     return dict(source_runtime_signature=launch['source_runtime_signature'],voyage_speed_model=launch['voyage_speed_model'],
                 job=job,cohort='new_user_run',smoke=launch['smoke'],scientific_success_received=True,
-                final=metrics(report['audit']),seed=metrics(read(case/'seed_audit.json')),
+                final=final,seed=metrics(read(case/'seed_audit.json')),
                 observations=dict(curve=curve,endpoints=ends),measured_cpu=cost,route=route)

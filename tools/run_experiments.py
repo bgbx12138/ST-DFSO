@@ -30,7 +30,7 @@ def main():
     print(json.dumps(dict(runs=len(jobs),selection=selection,execute=a.execute),indent=2),flush=True)
     if not a.execute:return 0
     if os.name!='nt':ap.error('Full Job CPU accounting requires Windows and Java 11')
-    out=a.output.resolve()
+    out=a.output.absolute().resolve()
     if any(out.is_relative_to(ROOT/n) for n in ('data','config','src','.git')):ap.error('Use outputs/ or a directory outside the repository')
     manifest=out/'selection.json'; cache=out/'responses.sqlite3'
     if a.resume:

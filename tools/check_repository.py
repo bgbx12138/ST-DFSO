@@ -39,6 +39,40 @@ def local_file(root, relative):
     return path
 
 
+def check_budget_records(root, runs):
+    """Check that paid initial-route costs and all four budget endpoints are traceable."""
+    path = root / 'data/results/initial_route_timing.csv'
+    with path.open(encoding='utf-8-sig', newline='') as stream:
+        rows = list(csv.DictReader(stream))
+    by_id = {row['run_id']: row for row in rows}
+    if len(rows) != len(runs) or set(by_id) != {r['original_job_id'] for r in runs}:
+        raise ValueError('Initial-route timestamps do not cover the recorded runs')
+    for run in runs:
+        key = run['original_job_id']
+        row = by_id[key]
+        frequency = int(row['qpc_frequency'])
+        guard = int(row['clock_guard_ns'])
+        left = int(row['left_qpc_after_ticks']) * 10**9 // frequency
+        right = int(row['right_qpc_before_ticks']) * 10**9 // frequency
+        before, after = int(row['post_seed_nano_before']), int(row['post_seed_nano_after'])
+        if guard != 2000000 or not left <= before - guard <= before <= after <= after + guard <= right:
+            raise ValueError('Timing samples do not enclose the initial-route observation: ' + key)
+        points = run['observations']['curve']['full_job_points']
+        first = points[0]
+        lower, upper = float(row['cpu_lower_seconds']), float(row['cpu_upper_seconds'])
+        if (first['checkpoint'] != 'paid_initial_route' or not 0 <= lower <= upper
+                or first['full_job_cpu_lower_seconds'] != lower or first['full_job_cpu_upper_seconds'] != upper
+                or first['cost'] != run['seed']['five_goal_values'][run['job']['goal']]):
+            raise ValueError('Unmatched initial-route observation: ' + key)
+        for budget in (10, 30, 60, 120):
+            point = next((p for p in reversed(points) if p['full_job_cpu_upper_seconds'] <= budget), None)
+            end = run['observations']['endpoints'][str(budget)]
+            if (point is None or not end['available'] or end['cost'] != point['cost']
+                    or end['cpu_upper'] != point['full_job_cpu_upper_seconds']
+                    or end['checkpoint'] != point['checkpoint']):
+                raise ValueError(f'Budget endpoint mismatch: {key}, {budget} s')
+
+
 def check(root):
     failures = []
     hashes = {}
@@ -66,6 +100,7 @@ def check(root):
             failures.extend('Unindexed result file: ' + name for name in sorted(actual - seen))
 
     runs = json.loads((root / 'data/results/accepted_runs.json').read_text('utf-8'))
+    check_budget_records(root, runs)
     coordinates = load_routes(root)
     jobs = json.loads((root / 'config/experiment.json').read_text('utf-8'))['jobs']
     identities = [row['original_job_id'] for row in runs]

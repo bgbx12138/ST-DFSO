@@ -32,7 +32,7 @@ python tools/check_environment.py --historical-hashes
 python analysis/reproduce_results.py --output outputs/paper-statistics
 ```
 
-该命令读取已公开的810次结果，生成CPU预算比较、最终航线比较、跨目标统计及S6分解结果，不重新优化航线。结果位于所选目录的`data/`中，对应`data/results/tables/`中的六份PUBLICATION类CSV及分解表。输出目录必须尚不存在。
+该命令利用 810 次运行记录复算 CPU 预算比较、最终航线比较、跨目标统计、S6 航程分解，以及补充材料 S2.3 的横荡和纵荡敏感性分析。所选输出目录下的 `data/` 包含八份 CSV，逐一对应 `data/results/tables/` 中的同名文件。每次复算请指定一个新目录。
 
 ## 运行实验
 

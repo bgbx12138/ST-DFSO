@@ -9,6 +9,7 @@ from collections import defaultdict
 import numpy as np
 from scipy.stats import wilcoxon
 import scipy
+from motion_sensitivity import write_sensitivity
 
 import argparse, tempfile, subprocess
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,7 +17,7 @@ HERE = None
 BATCH = None
 INPUT = None
 GOALS = ['TIME','FUEL','SAFETY_DENSITY','SAFETY_EXPOSURE','COMPOSITE']
-LABEL = dict(zip(GOALS,['T','E','D','R','C']))
+LABEL = dict(zip(GOALS,['VT','EC','MMC','CEV','CC']))
 TARGET_LABEL = {'ACO':'ACO','ASV_IAFSA':'IAFSA','WINDOW_ILS':'window ILS',**{'MINUS_'+x:'without '+x for x in ['LL','AV','FG','ER']},'CORE':'CORE'}
 RULE = 'abs(B-S) <= 1e-12 * max(abs(B),abs(S),1)'
 
@@ -100,11 +101,11 @@ def main():
         for rep in [1,2,3]:
             s=index[('S6',goal,rep,'FSA_SELECTED','OFF_SF')];b=index[('S6',goal,rep,'WINDOW_ILS','OFF_SF')]
             row={'scene':'S6','training_goal':goal,'training_symbol':LABEL[goal],'replicate':rep,'st_job':s['job']['id'],'ils_job':b['job']['id']}
-            for symbol,key in [('L',None),('D','SAFETY_DENSITY'),('R','SAFETY_EXPOSURE')]:
+            for symbol,key in [('L',None),('MMC','SAFETY_DENSITY'),('CEV','SAFETY_EXPOSURE')]:
                 sv=s['final']['five_goal_values'][key] if key else s['final']['distance_n_mile']
                 bv=b['final']['five_goal_values'][key] if key else b['final']['distance_n_mile']
                 row.update({symbol+'_ST':sv,symbol+'_ILS':bv,symbol+'_change_percent':100*(sv-bv)/bv,symbol+'_gain_percent':100*(bv-sv)/bv})
-            row['multiplicative_identity_residual']=row['R_ST']/row['R_ILS']-row['L_ST']/row['L_ILS']*row['D_ST']/row['D_ILS']
+            row['multiplicative_identity_residual']=row['CEV_ST']/row['CEV_ILS']-row['L_ST']/row['L_ILS']*row['MMC_ST']/row['MMC_ILS']
             sv=s['final']['five_goal_values'][goal];bv=b['final']['five_goal_values'][goal]
             row['selected_cost_ST']=sv;row['selected_cost_ILS']=bv
             row['selected_gain_percent']=100*(bv-sv)/bv
@@ -136,6 +137,7 @@ def main():
     writecsv('STDFSO_FINAL_VS_INITIAL25_PUBLICATION.csv',initial)
     after={str(p):sha(p) for p in sources};assert before==after
     qa={'source_hashes':before,'source_runtime_signature':outcomes[0]['source_runtime_signature'],'scipy_version':scipy.__version__,'tolerance_rule':RULE,'bootstrap_draws':5000,'bootstrap_rng_seed':35120261026,'maximum_abs_mean_difference':max_mean,'maximum_abs_median_difference':max_median,'maximum_abs_ci_difference':max_ci,'maximum_abs_final_summary_difference':max_final,'maximum_abs_initial_summary_difference':max_initial,'holm_significance_changes':0,'input_files_unchanged':True,'row_counts':{'cpu':160,'main60':15,'final':75,'final_selected':15,'s6':9,'initial':25}}
+    qa['motion_sensitivity'] = write_sensitivity(outcomes, HERE/'data', LABEL, TARGET_LABEL)
     (HERE/'qa/statistics_recalculation.json').write_text(json.dumps(qa,indent=2,ensure_ascii=False),encoding='utf-8')
     print(json.dumps({k:v for k,v in qa.items() if k not in ['source_hashes','changed_inference_rows']},ensure_ascii=True,indent=2))
 
