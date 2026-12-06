@@ -2,6 +2,7 @@
 matplotlib==3.9.4
 pyproj==3.6.1
 xarray==2024.7.0
+cftime==1.6.4.post1
 h5netcdf==1.6.4
 requests==2.32.5
 copernicusmarine==2.2.2

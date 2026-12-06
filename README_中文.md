@@ -13,6 +13,20 @@ python tools/build_overlays.py
 python tools/check_release.py --allow-local-build
 ~~~
 
+如果 Maven 下载依赖时出现 `handshake_failure`，先运行 `mvn -v` 确认 Maven 使用的是 JDK 11，再在 PowerShell 中用 TLS 1.2 重试编译。
+
+~~~powershell
+$previousMavenOpts = $env:MAVEN_OPTS
+try {
+    $env:MAVEN_OPTS = "$previousMavenOpts -Djdk.tls.client.protocols=TLSv1.2 -Dhttps.protocols=TLSv1.2".Trim()
+    mvn -U -q compile dependency:copy-dependencies
+} finally {
+    $env:MAVEN_OPTS = $previousMavenOpts
+}
+~~~
+
+Maven 编译通过后，继续构建实验所需的类文件并检查发布包。
+
 ## 准备环境输入
 
 config/registry.json 记录航区、出发时刻和网格范围，config/initial_routes 提供六条共同初始航线。config/input_manifest.json 保存每个案例的风、浪、流及障碍网格的来源和哈希。将验证过的环境文件放入 experiment_inputs/cases/案例编号/environment/案例编号/。

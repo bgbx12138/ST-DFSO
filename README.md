@@ -17,6 +17,20 @@ python tools/check_release.py --allow-local-build
 
 Maven builds the core application. The second build command compiles the frozen search, comparator and ablation layers with the original compiler settings and checks the loaded classes against the archive. The registry-derived Java case launcher supplies the area, waypoint grid and departure time.
 
+If Maven reports `handshake_failure` while downloading dependencies, run `mvn -v` to check that Maven is using JDK 11. Retry the build from PowerShell with TLS 1.2.
+
+~~~powershell
+$previousMavenOpts = $env:MAVEN_OPTS
+try {
+    $env:MAVEN_OPTS = "$previousMavenOpts -Djdk.tls.client.protocols=TLSv1.2 -Dhttps.protocols=TLSv1.2".Trim()
+    mvn -U -q compile dependency:copy-dependencies
+} finally {
+    $env:MAVEN_OPTS = $previousMavenOpts
+}
+~~~
+
+After Maven succeeds, continue with the overlay build and release check.
+
 ## Prepare the inputs
 
 The repository includes registry coordinates, the six common waypoint sequences, the precise product and date requests and SHA-256 fingerprints of the 22 prepared files for each of 72 cases. Runtime inputs are supplied separately. Arrange verified inputs as follows.
