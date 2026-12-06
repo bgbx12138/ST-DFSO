@@ -1,0 +1,3823 @@
+{
+  "version": 1,
+  "periods": {
+    "JUL25": [
+      "2025-07-13",
+      "2025-07-21",
+      "2025-07-29"
+    ],
+    "SEP25": [
+      "2025-09-13",
+      "2025-09-21",
+      "2025-09-29"
+    ],
+    "DEC25": [
+      "2025-12-13",
+      "2025-12-21",
+      "2025-12-29"
+    ],
+    "MAR26": [
+      "2026-03-01",
+      "2026-03-18",
+      "2026-03-25"
+    ]
+  },
+  "dates_rule": "Three non-overlapping seven-day windows per departure month; no valid day overlaps the five Stage 30c pilot windows. The same twelve calendar windows are paired across six regions.",
+  "route_rule": "Constructed offshore comparison routes. Same start and destination, common water-mask geometry and shared start for all methods in each case. Coastal and island route constraints use the published supercover mask; the fixed starting waypoints are independent of sea state and optimisation outcome.",
+  "input_rule": "Daily fields: native Copernicus 00 UTC VHM0/VTPK/VMDR, daily mean surface uo/vo and seven leads from one archived 00 UTC NOAA GFS run per window. For retrospective analyses these are not all as-issued forecasts.",
+  "duration_rule": "Record actual corrected initial voyage duration, distance and number of UTC day boundaries in the common-evaluator input audit. Intended minimum 48 hours and two UTC midnights; never use a solver comparison for admission.",
+  "cases": [
+    {
+      "id": "R01_JUL25_A",
+      "route_id": "R01",
+      "route_name": "Eastern North Atlantic, SW Ireland to Atlantic Morocco",
+      "period": "JUL25",
+      "event": "A",
+      "date": "2025-07-13",
+      "end_date": "2025-07-19",
+      "hour": 12,
+      "directory": "R01_JUL25_A",
+      "area": [
+        33,
+        52,
+        -13,
+        -7
+      ],
+      "anchors": [
+        [
+          51,
+          -11
+        ],
+        [
+          48,
+          -11.5
+        ],
+        [
+          45.5,
+          -11
+        ],
+        [
+          43.5,
+          -10
+        ],
+        [
+          41.5,
+          -10.5
+        ],
+        [
+          39,
+          -10.5
+        ],
+        [
+          37,
+          -10
+        ],
+        [
+          35.5,
+          -9.5
+        ],
+        [
+          33.75,
+          -8.25
+        ]
+      ],
+      "geometry_provenance": "pilot geometry"
+    },
+    {
+      "id": "R01_JUL25_B",
+      "route_id": "R01",
+      "route_name": "Eastern North Atlantic, SW Ireland to Atlantic Morocco",
+      "period": "JUL25",
+      "event": "B",
+      "date": "2025-07-21",
+      "end_date": "2025-07-27",
+      "hour": 12,
+      "directory": "R01_JUL25_B",
+      "area": [
+        33,
+        52,
+        -13,
+        -7
+      ],
+      "anchors": [
+        [
+          51,
+          -11
+        ],
+        [
+          48,
+          -11.5
+        ],
+        [
+          45.5,
+          -11
+        ],
+        [
+          43.5,
+          -10
+        ],
+        [
+          41.5,
+          -10.5
+        ],
+        [
+          39,
+          -10.5
+        ],
+        [
+          37,
+          -10
+        ],
+        [
+          35.5,
+          -9.5
+        ],
+        [
+          33.75,
+          -8.25
+        ]
+      ],
+      "geometry_provenance": "pilot geometry"
+    },
+    {
+      "id": "R01_JUL25_C",
+      "route_id": "R01",
+      "route_name": "Eastern North Atlantic, SW Ireland to Atlantic Morocco",
+      "period": "JUL25",
+      "event": "C",
+      "date": "2025-07-29",
+      "end_date": "2025-08-04",
+      "hour": 12,
+      "directory": "R01_JUL25_C",
+      "area": [
+        33,
+        52,
+        -13,
+        -7
+      ],
+      "anchors": [
+        [
+          51,
+          -11
+        ],
+        [
+          48,
+          -11.5
+        ],
+        [
+          45.5,
+          -11
+        ],
+        [
+          43.5,
+          -10
+        ],
+        [
+          41.5,
+          -10.5
+        ],
+        [
+          39,
+          -10.5
+        ],
+        [
+          37,
+          -10
+        ],
+        [
+          35.5,
+          -9.5
+        ],
+        [
+          33.75,
+          -8.25
+        ]
+      ],
+      "geometry_provenance": "pilot geometry"
+    },
+    {
+      "id": "R01_SEP25_A",
+      "route_id": "R01",
+      "route_name": "Eastern North Atlantic, SW Ireland to Atlantic Morocco",
+      "period": "SEP25",
+      "event": "A",
+      "date": "2025-09-13",
+      "end_date": "2025-09-19",
+      "hour": 12,
+      "directory": "R01_SEP25_A",
+      "area": [
+        33,
+        52,
+        -13,
+        -7
+      ],
+      "anchors": [
+        [
+          51,
+          -11
+        ],
+        [
+          48,
+          -11.5
+        ],
+        [
+          45.5,
+          -11
+        ],
+        [
+          43.5,
+          -10
+        ],
+        [
+          41.5,
+          -10.5
+        ],
+        [
+          39,
+          -10.5
+        ],
+        [
+          37,
+          -10
+        ],
+        [
+          35.5,
+          -9.5
+        ],
+        [
+          33.75,
+          -8.25
+        ]
+      ],
+      "geometry_provenance": "pilot geometry"
+    },
+    {
+      "id": "R01_SEP25_B",
+      "route_id": "R01",
+      "route_name": "Eastern North Atlantic, SW Ireland to Atlantic Morocco",
+      "period": "SEP25",
+      "event": "B",
+      "date": "2025-09-21",
+      "end_date": "2025-09-27",
+      "hour": 12,
+      "directory": "R01_SEP25_B",
+      "area": [
+        33,
+        52,
+        -13,
+        -7
+      ],
+      "anchors": [
+        [
+          51,
+          -11
+        ],
+        [
+          48,
+          -11.5
+        ],
+        [
+          45.5,
+          -11
+        ],
+        [
+          43.5,
+          -10
+        ],
+        [
+          41.5,
+          -10.5
+        ],
+        [
+          39,
+          -10.5
+        ],
+        [
+          37,
+          -10
+        ],
+        [
+          35.5,
+          -9.5
+        ],
+        [
+          33.75,
+          -8.25
+        ]
+      ],
+      "geometry_provenance": "pilot geometry"
+    },
+    {
+      "id": "R01_SEP25_C",
+      "route_id": "R01",
+      "route_name": "Eastern North Atlantic, SW Ireland to Atlantic Morocco",
+      "period": "SEP25",
+      "event": "C",
+      "date": "2025-09-29",
+      "end_date": "2025-10-05",
+      "hour": 12,
+      "directory": "R01_SEP25_C",
+      "area": [
+        33,
+        52,
+        -13,
+        -7
+      ],
+      "anchors": [
+        [
+          51,
+          -11
+        ],
+        [
+          48,
+          -11.5
+        ],
+        [
+          45.5,
+          -11
+        ],
+        [
+          43.5,
+          -10
+        ],
+        [
+          41.5,
+          -10.5
+        ],
+        [
+          39,
+          -10.5
+        ],
+        [
+          37,
+          -10
+        ],
+        [
+          35.5,
+          -9.5
+        ],
+        [
+          33.75,
+          -8.25
+        ]
+      ],
+      "geometry_provenance": "pilot geometry"
+    },
+    {
+      "id": "R01_DEC25_A",
+      "route_id": "R01",
+      "route_name": "Eastern North Atlantic, SW Ireland to Atlantic Morocco",
+      "period": "DEC25",
+      "event": "A",
+      "date": "2025-12-13",
+      "end_date": "2025-12-19",
+      "hour": 12,
+      "directory": "R01_DEC25_A",
+      "area": [
+        33,
+        52,
+        -13,
+        -7
+      ],
+      "anchors": [
+        [
+          51,
+          -11
+        ],
+        [
+          48,
+          -11.5
+        ],
+        [
+          45.5,
+          -11
+        ],
+        [
+          43.5,
+          -10
+        ],
+        [
+          41.5,
+          -10.5
+        ],
+        [
+          39,
+          -10.5
+        ],
+        [
+          37,
+          -10
+        ],
+        [
+          35.5,
+          -9.5
+        ],
+        [
+          33.75,
+          -8.25
+        ]
+      ],
+      "geometry_provenance": "pilot geometry"
+    },
+    {
+      "id": "R01_DEC25_B",
+      "route_id": "R01",
+      "route_name": "Eastern North Atlantic, SW Ireland to Atlantic Morocco",
+      "period": "DEC25",
+      "event": "B",
+      "date": "2025-12-21",
+      "end_date": "2025-12-27",
+      "hour": 12,
+      "directory": "R01_DEC25_B",
+      "area": [
+        33,
+        52,
+        -13,
+        -7
+      ],
+      "anchors": [
+        [
+          51,
+          -11
+        ],
+        [
+          48,
+          -11.5
+        ],
+        [
+          45.5,
+          -11
+        ],
+        [
+          43.5,
+          -10
+        ],
+        [
+          41.5,
+          -10.5
+        ],
+        [
+          39,
+          -10.5
+        ],
+        [
+          37,
+          -10
+        ],
+        [
+          35.5,
+          -9.5
+        ],
+        [
+          33.75,
+          -8.25
+        ]
+      ],
+      "geometry_provenance": "pilot geometry"
+    },
+    {
+      "id": "R01_DEC25_C",
+      "route_id": "R01",
+      "route_name": "Eastern North Atlantic, SW Ireland to Atlantic Morocco",
+      "period": "DEC25",
+      "event": "C",
+      "date": "2025-12-29",
+      "end_date": "2026-01-04",
+      "hour": 12,
+      "directory": "R01_DEC25_C",
+      "area": [
+        33,
+        52,
+        -13,
+        -7
+      ],
+      "anchors": [
+        [
+          51,
+          -11
+        ],
+        [
+          48,
+          -11.5
+        ],
+        [
+          45.5,
+          -11
+        ],
+        [
+          43.5,
+          -10
+        ],
+        [
+          41.5,
+          -10.5
+        ],
+        [
+          39,
+          -10.5
+        ],
+        [
+          37,
+          -10
+        ],
+        [
+          35.5,
+          -9.5
+        ],
+        [
+          33.75,
+          -8.25
+        ]
+      ],
+      "geometry_provenance": "pilot geometry"
+    },
+    {
+      "id": "R01_MAR26_A",
+      "route_id": "R01",
+      "route_name": "Eastern North Atlantic, SW Ireland to Atlantic Morocco",
+      "period": "MAR26",
+      "event": "A",
+      "date": "2026-03-01",
+      "end_date": "2026-03-07",
+      "hour": 12,
+      "directory": "R01_MAR26_A",
+      "area": [
+        33,
+        52,
+        -13,
+        -7
+      ],
+      "anchors": [
+        [
+          51,
+          -11
+        ],
+        [
+          48,
+          -11.5
+        ],
+        [
+          45.5,
+          -11
+        ],
+        [
+          43.5,
+          -10
+        ],
+        [
+          41.5,
+          -10.5
+        ],
+        [
+          39,
+          -10.5
+        ],
+        [
+          37,
+          -10
+        ],
+        [
+          35.5,
+          -9.5
+        ],
+        [
+          33.75,
+          -8.25
+        ]
+      ],
+      "geometry_provenance": "pilot geometry"
+    },
+    {
+      "id": "R01_MAR26_B",
+      "route_id": "R01",
+      "route_name": "Eastern North Atlantic, SW Ireland to Atlantic Morocco",
+      "period": "MAR26",
+      "event": "B",
+      "date": "2026-03-18",
+      "end_date": "2026-03-24",
+      "hour": 12,
+      "directory": "R01_MAR26_B",
+      "area": [
+        33,
+        52,
+        -13,
+        -7
+      ],
+      "anchors": [
+        [
+          51,
+          -11
+        ],
+        [
+          48,
+          -11.5
+        ],
+        [
+          45.5,
+          -11
+        ],
+        [
+          43.5,
+          -10
+        ],
+        [
+          41.5,
+          -10.5
+        ],
+        [
+          39,
+          -10.5
+        ],
+        [
+          37,
+          -10
+        ],
+        [
+          35.5,
+          -9.5
+        ],
+        [
+          33.75,
+          -8.25
+        ]
+      ],
+      "geometry_provenance": "pilot geometry"
+    },
+    {
+      "id": "R01_MAR26_C",
+      "route_id": "R01",
+      "route_name": "Eastern North Atlantic, SW Ireland to Atlantic Morocco",
+      "period": "MAR26",
+      "event": "C",
+      "date": "2026-03-25",
+      "end_date": "2026-03-31",
+      "hour": 12,
+      "directory": "R01_MAR26_C",
+      "area": [
+        33,
+        52,
+        -13,
+        -7
+      ],
+      "anchors": [
+        [
+          51,
+          -11
+        ],
+        [
+          48,
+          -11.5
+        ],
+        [
+          45.5,
+          -11
+        ],
+        [
+          43.5,
+          -10
+        ],
+        [
+          41.5,
+          -10.5
+        ],
+        [
+          39,
+          -10.5
+        ],
+        [
+          37,
+          -10
+        ],
+        [
+          35.5,
+          -9.5
+        ],
+        [
+          33.75,
+          -8.25
+        ]
+      ],
+      "geometry_provenance": "pilot geometry"
+    },
+    {
+      "id": "R02_JUL25_A",
+      "route_id": "R02",
+      "route_name": "South-west Indian Ocean, Seychelles to Mauritius approaches",
+      "period": "JUL25",
+      "event": "A",
+      "date": "2025-07-13",
+      "end_date": "2025-07-19",
+      "hour": 6,
+      "directory": "R02_JUL25_A",
+      "area": [
+        -21,
+        -4,
+        53,
+        59
+      ],
+      "anchors": [
+        [
+          -4.75,
+          55.75
+        ],
+        [
+          -7,
+          56
+        ],
+        [
+          -9,
+          55.5
+        ],
+        [
+          -11.25,
+          55.75
+        ],
+        [
+          -13.5,
+          56.75
+        ],
+        [
+          -15.75,
+          56.5
+        ],
+        [
+          -17.5,
+          57
+        ],
+        [
+          -19.75,
+          57.5
+        ]
+      ],
+      "geometry_provenance": "pilot geometry"
+    },
+    {
+      "id": "R02_JUL25_B",
+      "route_id": "R02",
+      "route_name": "South-west Indian Ocean, Seychelles to Mauritius approaches",
+      "period": "JUL25",
+      "event": "B",
+      "date": "2025-07-21",
+      "end_date": "2025-07-27",
+      "hour": 6,
+      "directory": "R02_JUL25_B",
+      "area": [
+        -21,
+        -4,
+        53,
+        59
+      ],
+      "anchors": [
+        [
+          -4.75,
+          55.75
+        ],
+        [
+          -7,
+          56
+        ],
+        [
+          -9,
+          55.5
+        ],
+        [
+          -11.25,
+          55.75
+        ],
+        [
+          -13.5,
+          56.75
+        ],
+        [
+          -15.75,
+          56.5
+        ],
+        [
+          -17.5,
+          57
+        ],
+        [
+          -19.75,
+          57.5
+        ]
+      ],
+      "geometry_provenance": "pilot geometry"
+    },
+    {
+      "id": "R02_JUL25_C",
+      "route_id": "R02",
+      "route_name": "South-west Indian Ocean, Seychelles to Mauritius approaches",
+      "period": "JUL25",
+      "event": "C",
+      "date": "2025-07-29",
+      "end_date": "2025-08-04",
+      "hour": 6,
+      "directory": "R02_JUL25_C",
+      "area": [
+        -21,
+        -4,
+        53,
+        59
+      ],
+      "anchors": [
+        [
+          -4.75,
+          55.75
+        ],
+        [
+          -7,
+          56
+        ],
+        [
+          -9,
+          55.5
+        ],
+        [
+          -11.25,
+          55.75
+        ],
+        [
+          -13.5,
+          56.75
+        ],
+        [
+          -15.75,
+          56.5
+        ],
+        [
+          -17.5,
+          57
+        ],
+        [
+          -19.75,
+          57.5
+        ]
+      ],
+      "geometry_provenance": "pilot geometry"
+    },
+    {
+      "id": "R02_SEP25_A",
+      "route_id": "R02",
+      "route_name": "South-west Indian Ocean, Seychelles to Mauritius approaches",
+      "period": "SEP25",
+      "event": "A",
+      "date": "2025-09-13",
+      "end_date": "2025-09-19",
+      "hour": 6,
+      "directory": "R02_SEP25_A",
+      "area": [
+        -21,
+        -4,
+        53,
+        59
+      ],
+      "anchors": [
+        [
+          -4.75,
+          55.75
+        ],
+        [
+          -7,
+          56
+        ],
+        [
+          -9,
+          55.5
+        ],
+        [
+          -11.25,
+          55.75
+        ],
+        [
+          -13.5,
+          56.75
+        ],
+        [
+          -15.75,
+          56.5
+        ],
+        [
+          -17.5,
+          57
+        ],
+        [
+          -19.75,
+          57.5
+        ]
+      ],
+      "geometry_provenance": "pilot geometry"
+    },
+    {
+      "id": "R02_SEP25_B",
+      "route_id": "R02",
+      "route_name": "South-west Indian Ocean, Seychelles to Mauritius approaches",
+      "period": "SEP25",
+      "event": "B",
+      "date": "2025-09-21",
+      "end_date": "2025-09-27",
+      "hour": 6,
+      "directory": "R02_SEP25_B",
+      "area": [
+        -21,
+        -4,
+        53,
+        59
+      ],
+      "anchors": [
+        [
+          -4.75,
+          55.75
+        ],
+        [
+          -7,
+          56
+        ],
+        [
+          -9,
+          55.5
+        ],
+        [
+          -11.25,
+          55.75
+        ],
+        [
+          -13.5,
+          56.75
+        ],
+        [
+          -15.75,
+          56.5
+        ],
+        [
+          -17.5,
+          57
+        ],
+        [
+          -19.75,
+          57.5
+        ]
+      ],
+      "geometry_provenance": "pilot geometry"
+    },
+    {
+      "id": "R02_SEP25_C",
+      "route_id": "R02",
+      "route_name": "South-west Indian Ocean, Seychelles to Mauritius approaches",
+      "period": "SEP25",
+      "event": "C",
+      "date": "2025-09-29",
+      "end_date": "2025-10-05",
+      "hour": 6,
+      "directory": "R02_SEP25_C",
+      "area": [
+        -21,
+        -4,
+        53,
+        59
+      ],
+      "anchors": [
+        [
+          -4.75,
+          55.75
+        ],
+        [
+          -7,
+          56
+        ],
+        [
+          -9,
+          55.5
+        ],
+        [
+          -11.25,
+          55.75
+        ],
+        [
+          -13.5,
+          56.75
+        ],
+        [
+          -15.75,
+          56.5
+        ],
+        [
+          -17.5,
+          57
+        ],
+        [
+          -19.75,
+          57.5
+        ]
+      ],
+      "geometry_provenance": "pilot geometry"
+    },
+    {
+      "id": "R02_DEC25_A",
+      "route_id": "R02",
+      "route_name": "South-west Indian Ocean, Seychelles to Mauritius approaches",
+      "period": "DEC25",
+      "event": "A",
+      "date": "2025-12-13",
+      "end_date": "2025-12-19",
+      "hour": 6,
+      "directory": "R02_DEC25_A",
+      "area": [
+        -21,
+        -4,
+        53,
+        59
+      ],
+      "anchors": [
+        [
+          -4.75,
+          55.75
+        ],
+        [
+          -7,
+          56
+        ],
+        [
+          -9,
+          55.5
+        ],
+        [
+          -11.25,
+          55.75
+        ],
+        [
+          -13.5,
+          56.75
+        ],
+        [
+          -15.75,
+          56.5
+        ],
+        [
+          -17.5,
+          57
+        ],
+        [
+          -19.75,
+          57.5
+        ]
+      ],
+      "geometry_provenance": "pilot geometry"
+    },
+    {
+      "id": "R02_DEC25_B",
+      "route_id": "R02",
+      "route_name": "South-west Indian Ocean, Seychelles to Mauritius approaches",
+      "period": "DEC25",
+      "event": "B",
+      "date": "2025-12-21",
+      "end_date": "2025-12-27",
+      "hour": 6,
+      "directory": "R02_DEC25_B",
+      "area": [
+        -21,
+        -4,
+        53,
+        59
+      ],
+      "anchors": [
+        [
+          -4.75,
+          55.75
+        ],
+        [
+          -7,
+          56
+        ],
+        [
+          -9,
+          55.5
+        ],
+        [
+          -11.25,
+          55.75
+        ],
+        [
+          -13.5,
+          56.75
+        ],
+        [
+          -15.75,
+          56.5
+        ],
+        [
+          -17.5,
+          57
+        ],
+        [
+          -19.75,
+          57.5
+        ]
+      ],
+      "geometry_provenance": "pilot geometry"
+    },
+    {
+      "id": "R02_DEC25_C",
+      "route_id": "R02",
+      "route_name": "South-west Indian Ocean, Seychelles to Mauritius approaches",
+      "period": "DEC25",
+      "event": "C",
+      "date": "2025-12-29",
+      "end_date": "2026-01-04",
+      "hour": 6,
+      "directory": "R02_DEC25_C",
+      "area": [
+        -21,
+        -4,
+        53,
+        59
+      ],
+      "anchors": [
+        [
+          -4.75,
+          55.75
+        ],
+        [
+          -7,
+          56
+        ],
+        [
+          -9,
+          55.5
+        ],
+        [
+          -11.25,
+          55.75
+        ],
+        [
+          -13.5,
+          56.75
+        ],
+        [
+          -15.75,
+          56.5
+        ],
+        [
+          -17.5,
+          57
+        ],
+        [
+          -19.75,
+          57.5
+        ]
+      ],
+      "geometry_provenance": "pilot geometry"
+    },
+    {
+      "id": "R02_MAR26_A",
+      "route_id": "R02",
+      "route_name": "South-west Indian Ocean, Seychelles to Mauritius approaches",
+      "period": "MAR26",
+      "event": "A",
+      "date": "2026-03-01",
+      "end_date": "2026-03-07",
+      "hour": 6,
+      "directory": "R02_MAR26_A",
+      "area": [
+        -21,
+        -4,
+        53,
+        59
+      ],
+      "anchors": [
+        [
+          -4.75,
+          55.75
+        ],
+        [
+          -7,
+          56
+        ],
+        [
+          -9,
+          55.5
+        ],
+        [
+          -11.25,
+          55.75
+        ],
+        [
+          -13.5,
+          56.75
+        ],
+        [
+          -15.75,
+          56.5
+        ],
+        [
+          -17.5,
+          57
+        ],
+        [
+          -19.75,
+          57.5
+        ]
+      ],
+      "geometry_provenance": "pilot geometry"
+    },
+    {
+      "id": "R02_MAR26_B",
+      "route_id": "R02",
+      "route_name": "South-west Indian Ocean, Seychelles to Mauritius approaches",
+      "period": "MAR26",
+      "event": "B",
+      "date": "2026-03-18",
+      "end_date": "2026-03-24",
+      "hour": 6,
+      "directory": "R02_MAR26_B",
+      "area": [
+        -21,
+        -4,
+        53,
+        59
+      ],
+      "anchors": [
+        [
+          -4.75,
+          55.75
+        ],
+        [
+          -7,
+          56
+        ],
+        [
+          -9,
+          55.5
+        ],
+        [
+          -11.25,
+          55.75
+        ],
+        [
+          -13.5,
+          56.75
+        ],
+        [
+          -15.75,
+          56.5
+        ],
+        [
+          -17.5,
+          57
+        ],
+        [
+          -19.75,
+          57.5
+        ]
+      ],
+      "geometry_provenance": "pilot geometry"
+    },
+    {
+      "id": "R02_MAR26_C",
+      "route_id": "R02",
+      "route_name": "South-west Indian Ocean, Seychelles to Mauritius approaches",
+      "period": "MAR26",
+      "event": "C",
+      "date": "2026-03-25",
+      "end_date": "2026-03-31",
+      "hour": 6,
+      "directory": "R02_MAR26_C",
+      "area": [
+        -21,
+        -4,
+        53,
+        59
+      ],
+      "anchors": [
+        [
+          -4.75,
+          55.75
+        ],
+        [
+          -7,
+          56
+        ],
+        [
+          -9,
+          55.5
+        ],
+        [
+          -11.25,
+          55.75
+        ],
+        [
+          -13.5,
+          56.75
+        ],
+        [
+          -15.75,
+          56.5
+        ],
+        [
+          -17.5,
+          57
+        ],
+        [
+          -19.75,
+          57.5
+        ]
+      ],
+      "geometry_provenance": "pilot geometry"
+    },
+    {
+      "id": "R03_JUL25_A",
+      "route_id": "R03",
+      "route_name": "Western North Pacific, east Luzon to east of Kyushu",
+      "period": "JUL25",
+      "event": "A",
+      "date": "2025-07-13",
+      "end_date": "2025-07-19",
+      "hour": 6,
+      "directory": "R03_JUL25_A",
+      "area": [
+        14,
+        33,
+        121,
+        133
+      ],
+      "anchors": [
+        [
+          15.25,
+          123.0
+        ],
+        [
+          18,
+          123.5
+        ],
+        [
+          20.5,
+          124.25
+        ],
+        [
+          22.5,
+          125.75
+        ],
+        [
+          25,
+          127.5
+        ],
+        [
+          27.5,
+          129.75
+        ],
+        [
+          29.5,
+          131
+        ],
+        [
+          31.75,
+          132
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R03_JUL25_B",
+      "route_id": "R03",
+      "route_name": "Western North Pacific, east Luzon to east of Kyushu",
+      "period": "JUL25",
+      "event": "B",
+      "date": "2025-07-21",
+      "end_date": "2025-07-27",
+      "hour": 6,
+      "directory": "R03_JUL25_B",
+      "area": [
+        14,
+        33,
+        121,
+        133
+      ],
+      "anchors": [
+        [
+          15.25,
+          123.0
+        ],
+        [
+          18,
+          123.5
+        ],
+        [
+          20.5,
+          124.25
+        ],
+        [
+          22.5,
+          125.75
+        ],
+        [
+          25,
+          127.5
+        ],
+        [
+          27.5,
+          129.75
+        ],
+        [
+          29.5,
+          131
+        ],
+        [
+          31.75,
+          132
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R03_JUL25_C",
+      "route_id": "R03",
+      "route_name": "Western North Pacific, east Luzon to east of Kyushu",
+      "period": "JUL25",
+      "event": "C",
+      "date": "2025-07-29",
+      "end_date": "2025-08-04",
+      "hour": 6,
+      "directory": "R03_JUL25_C",
+      "area": [
+        14,
+        33,
+        121,
+        133
+      ],
+      "anchors": [
+        [
+          15.25,
+          123.0
+        ],
+        [
+          18,
+          123.5
+        ],
+        [
+          20.5,
+          124.25
+        ],
+        [
+          22.5,
+          125.75
+        ],
+        [
+          25,
+          127.5
+        ],
+        [
+          27.5,
+          129.75
+        ],
+        [
+          29.5,
+          131
+        ],
+        [
+          31.75,
+          132
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R03_SEP25_A",
+      "route_id": "R03",
+      "route_name": "Western North Pacific, east Luzon to east of Kyushu",
+      "period": "SEP25",
+      "event": "A",
+      "date": "2025-09-13",
+      "end_date": "2025-09-19",
+      "hour": 6,
+      "directory": "R03_SEP25_A",
+      "area": [
+        14,
+        33,
+        121,
+        133
+      ],
+      "anchors": [
+        [
+          15.25,
+          123.0
+        ],
+        [
+          18,
+          123.5
+        ],
+        [
+          20.5,
+          124.25
+        ],
+        [
+          22.5,
+          125.75
+        ],
+        [
+          25,
+          127.5
+        ],
+        [
+          27.5,
+          129.75
+        ],
+        [
+          29.5,
+          131
+        ],
+        [
+          31.75,
+          132
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R03_SEP25_B",
+      "route_id": "R03",
+      "route_name": "Western North Pacific, east Luzon to east of Kyushu",
+      "period": "SEP25",
+      "event": "B",
+      "date": "2025-09-21",
+      "end_date": "2025-09-27",
+      "hour": 6,
+      "directory": "R03_SEP25_B",
+      "area": [
+        14,
+        33,
+        121,
+        133
+      ],
+      "anchors": [
+        [
+          15.25,
+          123.0
+        ],
+        [
+          18,
+          123.5
+        ],
+        [
+          20.5,
+          124.25
+        ],
+        [
+          22.5,
+          125.75
+        ],
+        [
+          25,
+          127.5
+        ],
+        [
+          27.5,
+          129.75
+        ],
+        [
+          29.5,
+          131
+        ],
+        [
+          31.75,
+          132
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R03_SEP25_C",
+      "route_id": "R03",
+      "route_name": "Western North Pacific, east Luzon to east of Kyushu",
+      "period": "SEP25",
+      "event": "C",
+      "date": "2025-09-29",
+      "end_date": "2025-10-05",
+      "hour": 6,
+      "directory": "R03_SEP25_C",
+      "area": [
+        14,
+        33,
+        121,
+        133
+      ],
+      "anchors": [
+        [
+          15.25,
+          123.0
+        ],
+        [
+          18,
+          123.5
+        ],
+        [
+          20.5,
+          124.25
+        ],
+        [
+          22.5,
+          125.75
+        ],
+        [
+          25,
+          127.5
+        ],
+        [
+          27.5,
+          129.75
+        ],
+        [
+          29.5,
+          131
+        ],
+        [
+          31.75,
+          132
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R03_DEC25_A",
+      "route_id": "R03",
+      "route_name": "Western North Pacific, east Luzon to east of Kyushu",
+      "period": "DEC25",
+      "event": "A",
+      "date": "2025-12-13",
+      "end_date": "2025-12-19",
+      "hour": 6,
+      "directory": "R03_DEC25_A",
+      "area": [
+        14,
+        33,
+        121,
+        133
+      ],
+      "anchors": [
+        [
+          15.25,
+          123.0
+        ],
+        [
+          18,
+          123.5
+        ],
+        [
+          20.5,
+          124.25
+        ],
+        [
+          22.5,
+          125.75
+        ],
+        [
+          25,
+          127.5
+        ],
+        [
+          27.5,
+          129.75
+        ],
+        [
+          29.5,
+          131
+        ],
+        [
+          31.75,
+          132
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R03_DEC25_B",
+      "route_id": "R03",
+      "route_name": "Western North Pacific, east Luzon to east of Kyushu",
+      "period": "DEC25",
+      "event": "B",
+      "date": "2025-12-21",
+      "end_date": "2025-12-27",
+      "hour": 6,
+      "directory": "R03_DEC25_B",
+      "area": [
+        14,
+        33,
+        121,
+        133
+      ],
+      "anchors": [
+        [
+          15.25,
+          123.0
+        ],
+        [
+          18,
+          123.5
+        ],
+        [
+          20.5,
+          124.25
+        ],
+        [
+          22.5,
+          125.75
+        ],
+        [
+          25,
+          127.5
+        ],
+        [
+          27.5,
+          129.75
+        ],
+        [
+          29.5,
+          131
+        ],
+        [
+          31.75,
+          132
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R03_DEC25_C",
+      "route_id": "R03",
+      "route_name": "Western North Pacific, east Luzon to east of Kyushu",
+      "period": "DEC25",
+      "event": "C",
+      "date": "2025-12-29",
+      "end_date": "2026-01-04",
+      "hour": 6,
+      "directory": "R03_DEC25_C",
+      "area": [
+        14,
+        33,
+        121,
+        133
+      ],
+      "anchors": [
+        [
+          15.25,
+          123.0
+        ],
+        [
+          18,
+          123.5
+        ],
+        [
+          20.5,
+          124.25
+        ],
+        [
+          22.5,
+          125.75
+        ],
+        [
+          25,
+          127.5
+        ],
+        [
+          27.5,
+          129.75
+        ],
+        [
+          29.5,
+          131
+        ],
+        [
+          31.75,
+          132
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R03_MAR26_A",
+      "route_id": "R03",
+      "route_name": "Western North Pacific, east Luzon to east of Kyushu",
+      "period": "MAR26",
+      "event": "A",
+      "date": "2026-03-01",
+      "end_date": "2026-03-07",
+      "hour": 6,
+      "directory": "R03_MAR26_A",
+      "area": [
+        14,
+        33,
+        121,
+        133
+      ],
+      "anchors": [
+        [
+          15.25,
+          123.0
+        ],
+        [
+          18,
+          123.5
+        ],
+        [
+          20.5,
+          124.25
+        ],
+        [
+          22.5,
+          125.75
+        ],
+        [
+          25,
+          127.5
+        ],
+        [
+          27.5,
+          129.75
+        ],
+        [
+          29.5,
+          131
+        ],
+        [
+          31.75,
+          132
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R03_MAR26_B",
+      "route_id": "R03",
+      "route_name": "Western North Pacific, east Luzon to east of Kyushu",
+      "period": "MAR26",
+      "event": "B",
+      "date": "2026-03-18",
+      "end_date": "2026-03-24",
+      "hour": 6,
+      "directory": "R03_MAR26_B",
+      "area": [
+        14,
+        33,
+        121,
+        133
+      ],
+      "anchors": [
+        [
+          15.25,
+          123.0
+        ],
+        [
+          18,
+          123.5
+        ],
+        [
+          20.5,
+          124.25
+        ],
+        [
+          22.5,
+          125.75
+        ],
+        [
+          25,
+          127.5
+        ],
+        [
+          27.5,
+          129.75
+        ],
+        [
+          29.5,
+          131
+        ],
+        [
+          31.75,
+          132
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R03_MAR26_C",
+      "route_id": "R03",
+      "route_name": "Western North Pacific, east Luzon to east of Kyushu",
+      "period": "MAR26",
+      "event": "C",
+      "date": "2026-03-25",
+      "end_date": "2026-03-31",
+      "hour": 6,
+      "directory": "R03_MAR26_C",
+      "area": [
+        14,
+        33,
+        121,
+        133
+      ],
+      "anchors": [
+        [
+          15.25,
+          123.0
+        ],
+        [
+          18,
+          123.5
+        ],
+        [
+          20.5,
+          124.25
+        ],
+        [
+          22.5,
+          125.75
+        ],
+        [
+          25,
+          127.5
+        ],
+        [
+          27.5,
+          129.75
+        ],
+        [
+          29.5,
+          131
+        ],
+        [
+          31.75,
+          132
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R04_JUL25_A",
+      "route_id": "R04",
+      "route_name": "Eastern North Pacific, Washington offshore to Southern California Bight",
+      "period": "JUL25",
+      "event": "A",
+      "date": "2025-07-13",
+      "end_date": "2025-07-19",
+      "hour": 12,
+      "directory": "R04_JUL25_A",
+      "area": [
+        31,
+        49,
+        -128,
+        -116
+      ],
+      "anchors": [
+        [
+          47.75,
+          -125.5
+        ],
+        [
+          45.5,
+          -125.25
+        ],
+        [
+          43,
+          -124.75
+        ],
+        [
+          40.75,
+          -125
+        ],
+        [
+          38.5,
+          -124
+        ],
+        [
+          36.5,
+          -122.75
+        ],
+        [
+          34.5,
+          -121
+        ],
+        [
+          32,
+          -118.75
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R04_JUL25_B",
+      "route_id": "R04",
+      "route_name": "Eastern North Pacific, Washington offshore to Southern California Bight",
+      "period": "JUL25",
+      "event": "B",
+      "date": "2025-07-21",
+      "end_date": "2025-07-27",
+      "hour": 12,
+      "directory": "R04_JUL25_B",
+      "area": [
+        31,
+        49,
+        -128,
+        -116
+      ],
+      "anchors": [
+        [
+          47.75,
+          -125.5
+        ],
+        [
+          45.5,
+          -125.25
+        ],
+        [
+          43,
+          -124.75
+        ],
+        [
+          40.75,
+          -125
+        ],
+        [
+          38.5,
+          -124
+        ],
+        [
+          36.5,
+          -122.75
+        ],
+        [
+          34.5,
+          -121
+        ],
+        [
+          32,
+          -118.75
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R04_JUL25_C",
+      "route_id": "R04",
+      "route_name": "Eastern North Pacific, Washington offshore to Southern California Bight",
+      "period": "JUL25",
+      "event": "C",
+      "date": "2025-07-29",
+      "end_date": "2025-08-04",
+      "hour": 12,
+      "directory": "R04_JUL25_C",
+      "area": [
+        31,
+        49,
+        -128,
+        -116
+      ],
+      "anchors": [
+        [
+          47.75,
+          -125.5
+        ],
+        [
+          45.5,
+          -125.25
+        ],
+        [
+          43,
+          -124.75
+        ],
+        [
+          40.75,
+          -125
+        ],
+        [
+          38.5,
+          -124
+        ],
+        [
+          36.5,
+          -122.75
+        ],
+        [
+          34.5,
+          -121
+        ],
+        [
+          32,
+          -118.75
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R04_SEP25_A",
+      "route_id": "R04",
+      "route_name": "Eastern North Pacific, Washington offshore to Southern California Bight",
+      "period": "SEP25",
+      "event": "A",
+      "date": "2025-09-13",
+      "end_date": "2025-09-19",
+      "hour": 12,
+      "directory": "R04_SEP25_A",
+      "area": [
+        31,
+        49,
+        -128,
+        -116
+      ],
+      "anchors": [
+        [
+          47.75,
+          -125.5
+        ],
+        [
+          45.5,
+          -125.25
+        ],
+        [
+          43,
+          -124.75
+        ],
+        [
+          40.75,
+          -125
+        ],
+        [
+          38.5,
+          -124
+        ],
+        [
+          36.5,
+          -122.75
+        ],
+        [
+          34.5,
+          -121
+        ],
+        [
+          32,
+          -118.75
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R04_SEP25_B",
+      "route_id": "R04",
+      "route_name": "Eastern North Pacific, Washington offshore to Southern California Bight",
+      "period": "SEP25",
+      "event": "B",
+      "date": "2025-09-21",
+      "end_date": "2025-09-27",
+      "hour": 12,
+      "directory": "R04_SEP25_B",
+      "area": [
+        31,
+        49,
+        -128,
+        -116
+      ],
+      "anchors": [
+        [
+          47.75,
+          -125.5
+        ],
+        [
+          45.5,
+          -125.25
+        ],
+        [
+          43,
+          -124.75
+        ],
+        [
+          40.75,
+          -125
+        ],
+        [
+          38.5,
+          -124
+        ],
+        [
+          36.5,
+          -122.75
+        ],
+        [
+          34.5,
+          -121
+        ],
+        [
+          32,
+          -118.75
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R04_SEP25_C",
+      "route_id": "R04",
+      "route_name": "Eastern North Pacific, Washington offshore to Southern California Bight",
+      "period": "SEP25",
+      "event": "C",
+      "date": "2025-09-29",
+      "end_date": "2025-10-05",
+      "hour": 12,
+      "directory": "R04_SEP25_C",
+      "area": [
+        31,
+        49,
+        -128,
+        -116
+      ],
+      "anchors": [
+        [
+          47.75,
+          -125.5
+        ],
+        [
+          45.5,
+          -125.25
+        ],
+        [
+          43,
+          -124.75
+        ],
+        [
+          40.75,
+          -125
+        ],
+        [
+          38.5,
+          -124
+        ],
+        [
+          36.5,
+          -122.75
+        ],
+        [
+          34.5,
+          -121
+        ],
+        [
+          32,
+          -118.75
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R04_DEC25_A",
+      "route_id": "R04",
+      "route_name": "Eastern North Pacific, Washington offshore to Southern California Bight",
+      "period": "DEC25",
+      "event": "A",
+      "date": "2025-12-13",
+      "end_date": "2025-12-19",
+      "hour": 12,
+      "directory": "R04_DEC25_A",
+      "area": [
+        31,
+        49,
+        -128,
+        -116
+      ],
+      "anchors": [
+        [
+          47.75,
+          -125.5
+        ],
+        [
+          45.5,
+          -125.25
+        ],
+        [
+          43,
+          -124.75
+        ],
+        [
+          40.75,
+          -125
+        ],
+        [
+          38.5,
+          -124
+        ],
+        [
+          36.5,
+          -122.75
+        ],
+        [
+          34.5,
+          -121
+        ],
+        [
+          32,
+          -118.75
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R04_DEC25_B",
+      "route_id": "R04",
+      "route_name": "Eastern North Pacific, Washington offshore to Southern California Bight",
+      "period": "DEC25",
+      "event": "B",
+      "date": "2025-12-21",
+      "end_date": "2025-12-27",
+      "hour": 12,
+      "directory": "R04_DEC25_B",
+      "area": [
+        31,
+        49,
+        -128,
+        -116
+      ],
+      "anchors": [
+        [
+          47.75,
+          -125.5
+        ],
+        [
+          45.5,
+          -125.25
+        ],
+        [
+          43,
+          -124.75
+        ],
+        [
+          40.75,
+          -125
+        ],
+        [
+          38.5,
+          -124
+        ],
+        [
+          36.5,
+          -122.75
+        ],
+        [
+          34.5,
+          -121
+        ],
+        [
+          32,
+          -118.75
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R04_DEC25_C",
+      "route_id": "R04",
+      "route_name": "Eastern North Pacific, Washington offshore to Southern California Bight",
+      "period": "DEC25",
+      "event": "C",
+      "date": "2025-12-29",
+      "end_date": "2026-01-04",
+      "hour": 12,
+      "directory": "R04_DEC25_C",
+      "area": [
+        31,
+        49,
+        -128,
+        -116
+      ],
+      "anchors": [
+        [
+          47.75,
+          -125.5
+        ],
+        [
+          45.5,
+          -125.25
+        ],
+        [
+          43,
+          -124.75
+        ],
+        [
+          40.75,
+          -125
+        ],
+        [
+          38.5,
+          -124
+        ],
+        [
+          36.5,
+          -122.75
+        ],
+        [
+          34.5,
+          -121
+        ],
+        [
+          32,
+          -118.75
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R04_MAR26_A",
+      "route_id": "R04",
+      "route_name": "Eastern North Pacific, Washington offshore to Southern California Bight",
+      "period": "MAR26",
+      "event": "A",
+      "date": "2026-03-01",
+      "end_date": "2026-03-07",
+      "hour": 12,
+      "directory": "R04_MAR26_A",
+      "area": [
+        31,
+        49,
+        -128,
+        -116
+      ],
+      "anchors": [
+        [
+          47.75,
+          -125.5
+        ],
+        [
+          45.5,
+          -125.25
+        ],
+        [
+          43,
+          -124.75
+        ],
+        [
+          40.75,
+          -125
+        ],
+        [
+          38.5,
+          -124
+        ],
+        [
+          36.5,
+          -122.75
+        ],
+        [
+          34.5,
+          -121
+        ],
+        [
+          32,
+          -118.75
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R04_MAR26_B",
+      "route_id": "R04",
+      "route_name": "Eastern North Pacific, Washington offshore to Southern California Bight",
+      "period": "MAR26",
+      "event": "B",
+      "date": "2026-03-18",
+      "end_date": "2026-03-24",
+      "hour": 12,
+      "directory": "R04_MAR26_B",
+      "area": [
+        31,
+        49,
+        -128,
+        -116
+      ],
+      "anchors": [
+        [
+          47.75,
+          -125.5
+        ],
+        [
+          45.5,
+          -125.25
+        ],
+        [
+          43,
+          -124.75
+        ],
+        [
+          40.75,
+          -125
+        ],
+        [
+          38.5,
+          -124
+        ],
+        [
+          36.5,
+          -122.75
+        ],
+        [
+          34.5,
+          -121
+        ],
+        [
+          32,
+          -118.75
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R04_MAR26_C",
+      "route_id": "R04",
+      "route_name": "Eastern North Pacific, Washington offshore to Southern California Bight",
+      "period": "MAR26",
+      "event": "C",
+      "date": "2026-03-25",
+      "end_date": "2026-03-31",
+      "hour": 12,
+      "directory": "R04_MAR26_C",
+      "area": [
+        31,
+        49,
+        -128,
+        -116
+      ],
+      "anchors": [
+        [
+          47.75,
+          -125.5
+        ],
+        [
+          45.5,
+          -125.25
+        ],
+        [
+          43,
+          -124.75
+        ],
+        [
+          40.75,
+          -125
+        ],
+        [
+          38.5,
+          -124
+        ],
+        [
+          36.5,
+          -122.75
+        ],
+        [
+          34.5,
+          -121
+        ],
+        [
+          32,
+          -118.75
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R05_JUL25_A",
+      "route_id": "R05",
+      "route_name": "Western North Atlantic, Florida Straits to US Mid-Atlantic shelf",
+      "period": "JUL25",
+      "event": "A",
+      "date": "2025-07-13",
+      "end_date": "2025-07-19",
+      "hour": 12,
+      "directory": "R05_JUL25_A",
+      "area": [
+        24,
+        41,
+        -81,
+        -68
+      ],
+      "anchors": [
+        [
+          25.25,
+          -79.75
+        ],
+        [
+          27.5,
+          -79.5
+        ],
+        [
+          30,
+          -79.25
+        ],
+        [
+          32.5,
+          -78.25
+        ],
+        [
+          34.5,
+          -75.75
+        ],
+        [
+          36.25,
+          -74.5
+        ],
+        [
+          38,
+          -72.5
+        ],
+        [
+          40,
+          -69.5
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R05_JUL25_B",
+      "route_id": "R05",
+      "route_name": "Western North Atlantic, Florida Straits to US Mid-Atlantic shelf",
+      "period": "JUL25",
+      "event": "B",
+      "date": "2025-07-21",
+      "end_date": "2025-07-27",
+      "hour": 12,
+      "directory": "R05_JUL25_B",
+      "area": [
+        24,
+        41,
+        -81,
+        -68
+      ],
+      "anchors": [
+        [
+          25.25,
+          -79.75
+        ],
+        [
+          27.5,
+          -79.5
+        ],
+        [
+          30,
+          -79.25
+        ],
+        [
+          32.5,
+          -78.25
+        ],
+        [
+          34.5,
+          -75.75
+        ],
+        [
+          36.25,
+          -74.5
+        ],
+        [
+          38,
+          -72.5
+        ],
+        [
+          40,
+          -69.5
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R05_JUL25_C",
+      "route_id": "R05",
+      "route_name": "Western North Atlantic, Florida Straits to US Mid-Atlantic shelf",
+      "period": "JUL25",
+      "event": "C",
+      "date": "2025-07-29",
+      "end_date": "2025-08-04",
+      "hour": 12,
+      "directory": "R05_JUL25_C",
+      "area": [
+        24,
+        41,
+        -81,
+        -68
+      ],
+      "anchors": [
+        [
+          25.25,
+          -79.75
+        ],
+        [
+          27.5,
+          -79.5
+        ],
+        [
+          30,
+          -79.25
+        ],
+        [
+          32.5,
+          -78.25
+        ],
+        [
+          34.5,
+          -75.75
+        ],
+        [
+          36.25,
+          -74.5
+        ],
+        [
+          38,
+          -72.5
+        ],
+        [
+          40,
+          -69.5
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R05_SEP25_A",
+      "route_id": "R05",
+      "route_name": "Western North Atlantic, Florida Straits to US Mid-Atlantic shelf",
+      "period": "SEP25",
+      "event": "A",
+      "date": "2025-09-13",
+      "end_date": "2025-09-19",
+      "hour": 12,
+      "directory": "R05_SEP25_A",
+      "area": [
+        24,
+        41,
+        -81,
+        -68
+      ],
+      "anchors": [
+        [
+          25.25,
+          -79.75
+        ],
+        [
+          27.5,
+          -79.5
+        ],
+        [
+          30,
+          -79.25
+        ],
+        [
+          32.5,
+          -78.25
+        ],
+        [
+          34.5,
+          -75.75
+        ],
+        [
+          36.25,
+          -74.5
+        ],
+        [
+          38,
+          -72.5
+        ],
+        [
+          40,
+          -69.5
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R05_SEP25_B",
+      "route_id": "R05",
+      "route_name": "Western North Atlantic, Florida Straits to US Mid-Atlantic shelf",
+      "period": "SEP25",
+      "event": "B",
+      "date": "2025-09-21",
+      "end_date": "2025-09-27",
+      "hour": 12,
+      "directory": "R05_SEP25_B",
+      "area": [
+        24,
+        41,
+        -81,
+        -68
+      ],
+      "anchors": [
+        [
+          25.25,
+          -79.75
+        ],
+        [
+          27.5,
+          -79.5
+        ],
+        [
+          30,
+          -79.25
+        ],
+        [
+          32.5,
+          -78.25
+        ],
+        [
+          34.5,
+          -75.75
+        ],
+        [
+          36.25,
+          -74.5
+        ],
+        [
+          38,
+          -72.5
+        ],
+        [
+          40,
+          -69.5
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R05_SEP25_C",
+      "route_id": "R05",
+      "route_name": "Western North Atlantic, Florida Straits to US Mid-Atlantic shelf",
+      "period": "SEP25",
+      "event": "C",
+      "date": "2025-09-29",
+      "end_date": "2025-10-05",
+      "hour": 12,
+      "directory": "R05_SEP25_C",
+      "area": [
+        24,
+        41,
+        -81,
+        -68
+      ],
+      "anchors": [
+        [
+          25.25,
+          -79.75
+        ],
+        [
+          27.5,
+          -79.5
+        ],
+        [
+          30,
+          -79.25
+        ],
+        [
+          32.5,
+          -78.25
+        ],
+        [
+          34.5,
+          -75.75
+        ],
+        [
+          36.25,
+          -74.5
+        ],
+        [
+          38,
+          -72.5
+        ],
+        [
+          40,
+          -69.5
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R05_DEC25_A",
+      "route_id": "R05",
+      "route_name": "Western North Atlantic, Florida Straits to US Mid-Atlantic shelf",
+      "period": "DEC25",
+      "event": "A",
+      "date": "2025-12-13",
+      "end_date": "2025-12-19",
+      "hour": 12,
+      "directory": "R05_DEC25_A",
+      "area": [
+        24,
+        41,
+        -81,
+        -68
+      ],
+      "anchors": [
+        [
+          25.25,
+          -79.75
+        ],
+        [
+          27.5,
+          -79.5
+        ],
+        [
+          30,
+          -79.25
+        ],
+        [
+          32.5,
+          -78.25
+        ],
+        [
+          34.5,
+          -75.75
+        ],
+        [
+          36.25,
+          -74.5
+        ],
+        [
+          38,
+          -72.5
+        ],
+        [
+          40,
+          -69.5
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R05_DEC25_B",
+      "route_id": "R05",
+      "route_name": "Western North Atlantic, Florida Straits to US Mid-Atlantic shelf",
+      "period": "DEC25",
+      "event": "B",
+      "date": "2025-12-21",
+      "end_date": "2025-12-27",
+      "hour": 12,
+      "directory": "R05_DEC25_B",
+      "area": [
+        24,
+        41,
+        -81,
+        -68
+      ],
+      "anchors": [
+        [
+          25.25,
+          -79.75
+        ],
+        [
+          27.5,
+          -79.5
+        ],
+        [
+          30,
+          -79.25
+        ],
+        [
+          32.5,
+          -78.25
+        ],
+        [
+          34.5,
+          -75.75
+        ],
+        [
+          36.25,
+          -74.5
+        ],
+        [
+          38,
+          -72.5
+        ],
+        [
+          40,
+          -69.5
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R05_DEC25_C",
+      "route_id": "R05",
+      "route_name": "Western North Atlantic, Florida Straits to US Mid-Atlantic shelf",
+      "period": "DEC25",
+      "event": "C",
+      "date": "2025-12-29",
+      "end_date": "2026-01-04",
+      "hour": 12,
+      "directory": "R05_DEC25_C",
+      "area": [
+        24,
+        41,
+        -81,
+        -68
+      ],
+      "anchors": [
+        [
+          25.25,
+          -79.75
+        ],
+        [
+          27.5,
+          -79.5
+        ],
+        [
+          30,
+          -79.25
+        ],
+        [
+          32.5,
+          -78.25
+        ],
+        [
+          34.5,
+          -75.75
+        ],
+        [
+          36.25,
+          -74.5
+        ],
+        [
+          38,
+          -72.5
+        ],
+        [
+          40,
+          -69.5
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R05_MAR26_A",
+      "route_id": "R05",
+      "route_name": "Western North Atlantic, Florida Straits to US Mid-Atlantic shelf",
+      "period": "MAR26",
+      "event": "A",
+      "date": "2026-03-01",
+      "end_date": "2026-03-07",
+      "hour": 12,
+      "directory": "R05_MAR26_A",
+      "area": [
+        24,
+        41,
+        -81,
+        -68
+      ],
+      "anchors": [
+        [
+          25.25,
+          -79.75
+        ],
+        [
+          27.5,
+          -79.5
+        ],
+        [
+          30,
+          -79.25
+        ],
+        [
+          32.5,
+          -78.25
+        ],
+        [
+          34.5,
+          -75.75
+        ],
+        [
+          36.25,
+          -74.5
+        ],
+        [
+          38,
+          -72.5
+        ],
+        [
+          40,
+          -69.5
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R05_MAR26_B",
+      "route_id": "R05",
+      "route_name": "Western North Atlantic, Florida Straits to US Mid-Atlantic shelf",
+      "period": "MAR26",
+      "event": "B",
+      "date": "2026-03-18",
+      "end_date": "2026-03-24",
+      "hour": 12,
+      "directory": "R05_MAR26_B",
+      "area": [
+        24,
+        41,
+        -81,
+        -68
+      ],
+      "anchors": [
+        [
+          25.25,
+          -79.75
+        ],
+        [
+          27.5,
+          -79.5
+        ],
+        [
+          30,
+          -79.25
+        ],
+        [
+          32.5,
+          -78.25
+        ],
+        [
+          34.5,
+          -75.75
+        ],
+        [
+          36.25,
+          -74.5
+        ],
+        [
+          38,
+          -72.5
+        ],
+        [
+          40,
+          -69.5
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R05_MAR26_C",
+      "route_id": "R05",
+      "route_name": "Western North Atlantic, Florida Straits to US Mid-Atlantic shelf",
+      "period": "MAR26",
+      "event": "C",
+      "date": "2026-03-25",
+      "end_date": "2026-03-31",
+      "hour": 12,
+      "directory": "R05_MAR26_C",
+      "area": [
+        24,
+        41,
+        -81,
+        -68
+      ],
+      "anchors": [
+        [
+          25.25,
+          -79.75
+        ],
+        [
+          27.5,
+          -79.5
+        ],
+        [
+          30,
+          -79.25
+        ],
+        [
+          32.5,
+          -78.25
+        ],
+        [
+          34.5,
+          -75.75
+        ],
+        [
+          36.25,
+          -74.5
+        ],
+        [
+          38,
+          -72.5
+        ],
+        [
+          40,
+          -69.5
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R06_JUL25_A",
+      "route_id": "R06",
+      "route_name": "South-west Pacific, Coral Sea to the Tasman Sea east of Sydney",
+      "period": "JUL25",
+      "event": "A",
+      "date": "2025-07-13",
+      "end_date": "2025-07-19",
+      "hour": 6,
+      "directory": "R06_JUL25_A",
+      "area": [
+        -36,
+        -17,
+        150,
+        156
+      ],
+      "anchors": [
+        [
+          -18.25,
+          151.5
+        ],
+        [
+          -20.75,
+          152.5
+        ],
+        [
+          -23,
+          153.5
+        ],
+        [
+          -25.25,
+          154.25
+        ],
+        [
+          -27.5,
+          154.5
+        ],
+        [
+          -30,
+          154.25
+        ],
+        [
+          -32.25,
+          153.75
+        ],
+        [
+          -35,
+          152.75
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R06_JUL25_B",
+      "route_id": "R06",
+      "route_name": "South-west Pacific, Coral Sea to the Tasman Sea east of Sydney",
+      "period": "JUL25",
+      "event": "B",
+      "date": "2025-07-21",
+      "end_date": "2025-07-27",
+      "hour": 6,
+      "directory": "R06_JUL25_B",
+      "area": [
+        -36,
+        -17,
+        150,
+        156
+      ],
+      "anchors": [
+        [
+          -18.25,
+          151.5
+        ],
+        [
+          -20.75,
+          152.5
+        ],
+        [
+          -23,
+          153.5
+        ],
+        [
+          -25.25,
+          154.25
+        ],
+        [
+          -27.5,
+          154.5
+        ],
+        [
+          -30,
+          154.25
+        ],
+        [
+          -32.25,
+          153.75
+        ],
+        [
+          -35,
+          152.75
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R06_JUL25_C",
+      "route_id": "R06",
+      "route_name": "South-west Pacific, Coral Sea to the Tasman Sea east of Sydney",
+      "period": "JUL25",
+      "event": "C",
+      "date": "2025-07-29",
+      "end_date": "2025-08-04",
+      "hour": 6,
+      "directory": "R06_JUL25_C",
+      "area": [
+        -36,
+        -17,
+        150,
+        156
+      ],
+      "anchors": [
+        [
+          -18.25,
+          151.5
+        ],
+        [
+          -20.75,
+          152.5
+        ],
+        [
+          -23,
+          153.5
+        ],
+        [
+          -25.25,
+          154.25
+        ],
+        [
+          -27.5,
+          154.5
+        ],
+        [
+          -30,
+          154.25
+        ],
+        [
+          -32.25,
+          153.75
+        ],
+        [
+          -35,
+          152.75
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R06_SEP25_A",
+      "route_id": "R06",
+      "route_name": "South-west Pacific, Coral Sea to the Tasman Sea east of Sydney",
+      "period": "SEP25",
+      "event": "A",
+      "date": "2025-09-13",
+      "end_date": "2025-09-19",
+      "hour": 6,
+      "directory": "R06_SEP25_A",
+      "area": [
+        -36,
+        -17,
+        150,
+        156
+      ],
+      "anchors": [
+        [
+          -18.25,
+          151.5
+        ],
+        [
+          -20.75,
+          152.5
+        ],
+        [
+          -23,
+          153.5
+        ],
+        [
+          -25.25,
+          154.25
+        ],
+        [
+          -27.5,
+          154.5
+        ],
+        [
+          -30,
+          154.25
+        ],
+        [
+          -32.25,
+          153.75
+        ],
+        [
+          -35,
+          152.75
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R06_SEP25_B",
+      "route_id": "R06",
+      "route_name": "South-west Pacific, Coral Sea to the Tasman Sea east of Sydney",
+      "period": "SEP25",
+      "event": "B",
+      "date": "2025-09-21",
+      "end_date": "2025-09-27",
+      "hour": 6,
+      "directory": "R06_SEP25_B",
+      "area": [
+        -36,
+        -17,
+        150,
+        156
+      ],
+      "anchors": [
+        [
+          -18.25,
+          151.5
+        ],
+        [
+          -20.75,
+          152.5
+        ],
+        [
+          -23,
+          153.5
+        ],
+        [
+          -25.25,
+          154.25
+        ],
+        [
+          -27.5,
+          154.5
+        ],
+        [
+          -30,
+          154.25
+        ],
+        [
+          -32.25,
+          153.75
+        ],
+        [
+          -35,
+          152.75
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R06_SEP25_C",
+      "route_id": "R06",
+      "route_name": "South-west Pacific, Coral Sea to the Tasman Sea east of Sydney",
+      "period": "SEP25",
+      "event": "C",
+      "date": "2025-09-29",
+      "end_date": "2025-10-05",
+      "hour": 6,
+      "directory": "R06_SEP25_C",
+      "area": [
+        -36,
+        -17,
+        150,
+        156
+      ],
+      "anchors": [
+        [
+          -18.25,
+          151.5
+        ],
+        [
+          -20.75,
+          152.5
+        ],
+        [
+          -23,
+          153.5
+        ],
+        [
+          -25.25,
+          154.25
+        ],
+        [
+          -27.5,
+          154.5
+        ],
+        [
+          -30,
+          154.25
+        ],
+        [
+          -32.25,
+          153.75
+        ],
+        [
+          -35,
+          152.75
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R06_DEC25_A",
+      "route_id": "R06",
+      "route_name": "South-west Pacific, Coral Sea to the Tasman Sea east of Sydney",
+      "period": "DEC25",
+      "event": "A",
+      "date": "2025-12-13",
+      "end_date": "2025-12-19",
+      "hour": 6,
+      "directory": "R06_DEC25_A",
+      "area": [
+        -36,
+        -17,
+        150,
+        156
+      ],
+      "anchors": [
+        [
+          -18.25,
+          151.5
+        ],
+        [
+          -20.75,
+          152.5
+        ],
+        [
+          -23,
+          153.5
+        ],
+        [
+          -25.25,
+          154.25
+        ],
+        [
+          -27.5,
+          154.5
+        ],
+        [
+          -30,
+          154.25
+        ],
+        [
+          -32.25,
+          153.75
+        ],
+        [
+          -35,
+          152.75
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R06_DEC25_B",
+      "route_id": "R06",
+      "route_name": "South-west Pacific, Coral Sea to the Tasman Sea east of Sydney",
+      "period": "DEC25",
+      "event": "B",
+      "date": "2025-12-21",
+      "end_date": "2025-12-27",
+      "hour": 6,
+      "directory": "R06_DEC25_B",
+      "area": [
+        -36,
+        -17,
+        150,
+        156
+      ],
+      "anchors": [
+        [
+          -18.25,
+          151.5
+        ],
+        [
+          -20.75,
+          152.5
+        ],
+        [
+          -23,
+          153.5
+        ],
+        [
+          -25.25,
+          154.25
+        ],
+        [
+          -27.5,
+          154.5
+        ],
+        [
+          -30,
+          154.25
+        ],
+        [
+          -32.25,
+          153.75
+        ],
+        [
+          -35,
+          152.75
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R06_DEC25_C",
+      "route_id": "R06",
+      "route_name": "South-west Pacific, Coral Sea to the Tasman Sea east of Sydney",
+      "period": "DEC25",
+      "event": "C",
+      "date": "2025-12-29",
+      "end_date": "2026-01-04",
+      "hour": 6,
+      "directory": "R06_DEC25_C",
+      "area": [
+        -36,
+        -17,
+        150,
+        156
+      ],
+      "anchors": [
+        [
+          -18.25,
+          151.5
+        ],
+        [
+          -20.75,
+          152.5
+        ],
+        [
+          -23,
+          153.5
+        ],
+        [
+          -25.25,
+          154.25
+        ],
+        [
+          -27.5,
+          154.5
+        ],
+        [
+          -30,
+          154.25
+        ],
+        [
+          -32.25,
+          153.75
+        ],
+        [
+          -35,
+          152.75
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R06_MAR26_A",
+      "route_id": "R06",
+      "route_name": "South-west Pacific, Coral Sea to the Tasman Sea east of Sydney",
+      "period": "MAR26",
+      "event": "A",
+      "date": "2026-03-01",
+      "end_date": "2026-03-07",
+      "hour": 6,
+      "directory": "R06_MAR26_A",
+      "area": [
+        -36,
+        -17,
+        150,
+        156
+      ],
+      "anchors": [
+        [
+          -18.25,
+          151.5
+        ],
+        [
+          -20.75,
+          152.5
+        ],
+        [
+          -23,
+          153.5
+        ],
+        [
+          -25.25,
+          154.25
+        ],
+        [
+          -27.5,
+          154.5
+        ],
+        [
+          -30,
+          154.25
+        ],
+        [
+          -32.25,
+          153.75
+        ],
+        [
+          -35,
+          152.75
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R06_MAR26_B",
+      "route_id": "R06",
+      "route_name": "South-west Pacific, Coral Sea to the Tasman Sea east of Sydney",
+      "period": "MAR26",
+      "event": "B",
+      "date": "2026-03-18",
+      "end_date": "2026-03-24",
+      "hour": 6,
+      "directory": "R06_MAR26_B",
+      "area": [
+        -36,
+        -17,
+        150,
+        156
+      ],
+      "anchors": [
+        [
+          -18.25,
+          151.5
+        ],
+        [
+          -20.75,
+          152.5
+        ],
+        [
+          -23,
+          153.5
+        ],
+        [
+          -25.25,
+          154.25
+        ],
+        [
+          -27.5,
+          154.5
+        ],
+        [
+          -30,
+          154.25
+        ],
+        [
+          -32.25,
+          153.75
+        ],
+        [
+          -35,
+          152.75
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    },
+    {
+      "id": "R06_MAR26_C",
+      "route_id": "R06",
+      "route_name": "South-west Pacific, Coral Sea to the Tasman Sea east of Sydney",
+      "period": "MAR26",
+      "event": "C",
+      "date": "2026-03-25",
+      "end_date": "2026-03-31",
+      "hour": 6,
+      "directory": "R06_MAR26_C",
+      "area": [
+        -36,
+        -17,
+        150,
+        156
+      ],
+      "anchors": [
+        [
+          -18.25,
+          151.5
+        ],
+        [
+          -20.75,
+          152.5
+        ],
+        [
+          -23,
+          153.5
+        ],
+        [
+          -25.25,
+          154.25
+        ],
+        [
+          -27.5,
+          154.5
+        ],
+        [
+          -30,
+          154.25
+        ],
+        [
+          -32.25,
+          153.75
+        ],
+        [
+          -35,
+          152.75
+        ]
+      ],
+      "geometry_provenance": "new geometry"
+    }
+  ]
+}

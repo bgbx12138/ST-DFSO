@@ -1,0 +1,34 @@
+{
+  "registered_jobs": 7200,
+  "completed_registered_jobs": 7200,
+  "scientifically_unavailable_jobs": 0,
+  "budgets": [
+    10,
+    30,
+    60,
+    120
+  ],
+  "registered_budget_rows": 28800,
+  "budget_status": {
+    "verified": 28774,
+    "no_paid_observation": 26
+  },
+  "paired_rows": 50400,
+  "pair_status": {
+    "verified": 50336,
+    "verified / no_paid_observation": 17,
+    "no_paid_observation / verified": 45,
+    "no_paid_observation / no_paid_observation": 2
+  },
+  "unique_context_route_geometries": 4955,
+  "unique_verified_context_routes": 4955,
+  "confirmed_native_replay_rejections": 0,
+  "offline_new_response_solves_in_this_invocation": 36064,
+  "scope": "formal measured search",
+  "analysis_source_sha256": {
+    "export_routes.py": "91531b4cd7a6b5e8b67144818aff0faab5b72639bb87600ab6557fbd9479a520",
+    "physical_metrics.py": "fcd3a0d3addd76abb27f19bd0a0dfcd1d8e8942e7d93c604ed078cb53fe825de"
+  },
+  "jobs_csv_sha256": "4a48c3f9ce44f08d50d6516df2c0aa1d9034ab438ac0641a6dcd96070e2ed15c",
+  "registered_inputs_sha256": "1b21bea5233b7163da2253e2edcd1dfa9503eba4cdc8b1a979c41e3b4d72fa3a"
+}

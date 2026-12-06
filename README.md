@@ -1,64 +1,86 @@
-# ST-DFSO
+# ST-DFSO — multi-day ship routing
 
-Research code and data for space–time discrete fish swarm optimisation (ST-DFSO) for multi-day ship routing. The repository contains the planner, a shared four-component ship-response model, ACO, IAFSA and window ILS comparisons, five mechanism-ablation variants, and all 810 recorded optimisation runs.
+ST-DFSO improves an initial route under time-varying waves, wind and currents. The release reproduces the AOR study design for six offshore corridors (R01–R06), twelve departure windows, five objectives and five matched seeds. The four algorithms generated 7,200 formal runs. A further 648 runs use the registered ablation variants and are paired with 120 of the full ST-DFSO runs.
 
-[中文说明](README_中文.md) · [Quick start](docs/QUICKSTART.md) · [Result data](docs/RESULTS.md) · [Model](docs/RESPONSE_MODEL.md)
+The five objectives are voyage time (VT), energy consumption (EC), mean ship motion cost per unit distance (MMC), cumulative exposure (CEV) and composite cost (CC). EC measures work against water resistance. The shared 5415M response component gives modelled motion statistics for the route objectives.
 
-## Repository contents
+## Build and verify
 
-| Directory | Contents |
-|---|---|
-| `src/main/java/` | ST-DFSO, comparison algorithms, route construction and voyage-cost calculations |
-| `src/main/python/` | Ship-response calculations, fixed model assets and the Java–Python interface |
-| `config/` | Six scenarios, initial routes, ship parameters and the 810 experiment configurations |
-| `data/environment/` | The processed environmental grids used in the paper; no external download required |
-| `data/model/` | Model inputs and common initial-route responses |
-| `data/results/` | All recorded outcomes, final-route coordinates and statistical tables |
-| `analysis/` | Statistical reproduction and final-route exports |
-| `tools/` | Build/input checks, measured experiment launchers and validation utilities |
-| `docs/` | Usage, model sources, data definitions and licence information |
+The measured workflow uses Windows, Python 3.9 and JDK 11. Class byte checks were verified with javac 11+28 and Maven 3.9.9. Use Python with assertions enabled and run the jobs serially on an otherwise idle host.
 
-## Installation and checks
-
-The measured experiments use Windows, Java 11, Maven and Python 3.9.9. The Python package versions are specified in `requirements.txt`. Run commands from the repository root:
-
-```sh
+~~~powershell
 python -m pip install -r requirements.txt
-mvn package dependency:copy-dependencies -DskipTests
-python tools/check_repository.py
-python tools/check_model.py
-python tools/check_environment.py --historical-hashes
-```
+mvn -q compile dependency:copy-dependencies
+python tools/build_overlays.py
+python tools/check_release.py --allow-local-build
+~~~
 
-The input check compares the included grids with their recorded checksums. The repository check verifies the 810 outcome identities, route coordinates, result files and model inputs. The model check initialises the response interface.
+Maven builds the core application. The second build command compiles the frozen search, comparator and ablation layers with the original compiler settings and checks the loaded classes against the archive. The registry-derived Java case launcher supplies the area, waypoint grid and departure time.
 
-## Reproduce the paper statistics
+## Prepare the inputs
 
-```sh
-python analysis/reproduce_results.py --output outputs/paper-statistics
-```
+The repository includes registry coordinates, the six common waypoint sequences, the precise product and date requests and SHA-256 fingerprints of the 22 prepared files for each of 72 cases. Runtime inputs are supplied separately. Arrange verified inputs as follows.
 
-This command uses the recorded runs to reproduce the CPU-budget comparisons, final-route and cross-objective results, S6 decompositions, and the sway and surge sensitivity analysis in Supplementary Section S2.3. The eight CSVs under `outputs/paper-statistics/data/` correspond to files of the same name in `data/results/tables/`. Use a new output directory for each invocation. [Data definitions and paper correspondence](docs/DATA_GUIDE.md).
+~~~text
+experiment_inputs/
+  cases/
+    R05_JUL25_B/
+      environment/
+        R05_JUL25_B/
+          obstacle_map.json
+          20250721_cur.json
+          20250721_wave.json
+          20250721_wind.json
+          … 7 days in total
+~~~
 
-## Run a route search
+To prepare them from the registered Copernicus Marine and NOAA GFS products, use a Copernicus Marine account and make wgrib2 available on PATH.
 
-```sh
-python tools/run_case.py --scenario S1 --objective TIME --algorithm ST-DFSO --output outputs/example --execute
-```
+~~~powershell
+python -m pip install -r requirements-tools.txt
+python tools/environment/prepare_inputs.py --download --case R05_JUL25_B --inputs experiment_inputs
+~~~
 
-For a short installation check, also add `--smoke`. Smoke runs use reduced limits and are not paper results. All six scenarios, five objectives and nine algorithm/ablation settings are available; see [the quick start](docs/QUICKSTART.md).
+Use --all for the complete registry. If you already have the archived NetCDF and GFS inputs, replace --download with --raw PATH pointing to the directory containing copernicus/ and gfs/. The converter checks the prepared bytes against the archive and reports any mismatch. Provider revisions may require the archived field files for exact reproduction. See the manifest and data acknowledgements. [Input manifest](config/input_manifest.json) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-## Run all experiments
+## Run an individual job or a batch
 
-```sh
-python tools/run_frozen_experiments.py --check-only
-python tools/run_frozen_experiments.py --output outputs/paper-experiments
-```
+Start with the short check on a real case.
 
-The launcher checks the declared source, input and dependency identity, then runs all 810 configurations and the analysis. There are 360 main-comparison runs and 540 ablation rows, with 90 complete-algorithm runs shared between the two analyses. Experiments run sequentially and use the same 441 exact initial-route responses. The common pool is prepared offline; new response calculations and final route checks are included in the measured per-run CPU. See [experiment settings and accounting](docs/EXPERIMENTS.md).
+~~~powershell
+python tools/reproduce.py --design formal --job R05_JUL25_B_5_MMC_CB --inputs experiment_inputs --work-dir work/smoke --smoke
+~~~
 
-New runs record their own CPU times. Hardware and time-limited searches can affect their outcomes. The supplied recorded results allow exact reproduction of the paper's statistical summaries without rerunning the batch.
+Omit --smoke and use a separate work directory for the paper settings. The job IDs follow [the formal job table](config/formal_jobs.csv) and [the ablation job table](config/ablation_jobs.csv). Run the formal jobs first when reproducing both designs.
 
-## Licence
+~~~powershell
+python tools/reproduce.py --design formal --all --inputs experiment_inputs --work-dir work/paper
+python tools/reproduce.py --design ablation --all --inputs experiment_inputs --work-dir work/paper
+~~~
 
-Original project material is available under the [ST-DFSO Non-Commercial Academic Research Licence](LICENSE). Academic research, reproducibility and teaching are permitted; commercial use requires separate written permission. This is source-available research software, not an OSI-approved open-source licence. [Third-party materials](THIRD_PARTY_NOTICES.md) retain their own terms.
+Rerunning a command reuses verified receipts. A partial run directory requires review before retrying. Preparation builds one response pool per case using the common initial route. Each timed job starts with its own copy. The CPU ledger includes the Java process and the response-provider processes. The selected route at each budget is the latest fully priced route with a CPU upper bound within that budget. Missing 10-second observations remain missing in the statistics.
+
+## Reproduce the analysis
+
+The published compact pair tables retain the values used by the formal and ablation statistical procedures. The first command rebuilds the formal comparisons, case means and sensitivity tables. The second rebuilds the ablation summary.
+
+~~~powershell
+python analysis/formal_statistics.py AOR/Data/formal_paired_inputs.csv.gz work/statistics/formal
+python analysis/ablation_statistics.py --out-dir work/statistics/ablation
+~~~
+
+For fresh runs, use analysis/formal_pairs_from_runs.py to export the formal paired input first. Pass --work-dir work/paper to analysis/ablation_statistics.py to recalculate the paired records and switch counts from completed runs.
+
+- AOR/Data/Supplementary_Data_S1.csv contains the paired physical results at 60 and 120 CPU s.
+- AOR/Data/comparison_summary.csv and AOR/Data/ablation_summary.csv contain the registered comparison summaries.
+- AOR/Figures/scripts contains the manuscript plotting code and the native two-case response data. The study-area and cross-objective scripts take the required archive inputs via their CLI arguments.
+
+Install the plotting dependencies with `python -m pip install -r requirements-tools.txt`. The final Fig. 7 uses the native two-case response bundle. Fig. 9 uses the full ablation summary. Both scripts write PNG and PDF files. Fig. 7 uses the bundled obstacle mask when the optional ETOPO cache is unavailable.
+
+~~~powershell
+python AOR/Figures/scripts/plot_fig3_budget_curves.py AOR/Data/comparison_summary.csv --out-dir work/figures
+python AOR/Figures/scripts/plot_fig7_dual_case.py --bundle AOR/Figures/scripts/fig7_dual_case_bundle.json --out-dir work/figures --stem Figure_7_Dual_case_physics
+python AOR/Figures/scripts/plot_fig9_ablation_forest.py AOR/Data/ablation_summary.csv --out-dir work/figures --stem Figure_9_Ablation_forest
+~~~
+
+The original project code and outputs are available for non-commercial academic research under the accompanying licence. Upstream data and dependencies retain their own terms. [Licence](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Ablation design](docs/ABLATION.md)

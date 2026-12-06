@@ -50,6 +50,7 @@ public final class IntegrationAudit {
     }
     public static Map<String,Object> replay(FsaContext c,List<GridPoint> p,ObjectiveWeights w){
         if(ACTIVE.get()!=null)throw new IllegalStateException("nested audit");
+        Navigation.Navigation3D.MotionSeed seedMotion=Navigation.Navigation3D.MotionSeed.begin(p);
         Capture capture=new Capture();ACTIVE.set(capture);
         double length=0,time=0,fuel=0,risk=0,nt=0,nf=0,unassessed=0;boolean valid=p!=null&&p.size()>1;
         List<Map<String,Object>> edges=new ArrayList<>();int clippedTime=0,clippedFuel=0;
@@ -72,8 +73,10 @@ public final class IntegrationAudit {
                 double observed=capture.total-before;unassessed+=Math.max(0,distance-observed);
                 if(!e.valid)valid=false;
                 if(e.valid){
+                    if(seedMotion!=null) {seedMotion.add(k,e.distanceNm,e.riskWeighted,time);row.put("seed_motion_exposure",e.riskWeighted);}
                     risk+=e.riskWeighted;int dir=FsaContext.nearestBearingIndex(c.bearingOf(a.i,a.j,b.i,b.j));
                     double tv=c.timeNormalizer.normalize(e.timeHours,distance,dir),fv=c.fuelNormalizer.normalize(e.fuelEnergyJ,distance,dir);
+                    if(seedMotion!=null)seedMotion.saveWaypointEdge(k,e,tv,fv,w.normalized());
                     nt+=tv*distance;nf+=fv*distance;if(tv<=0||tv>=1)clippedTime++;if(fv<=0||fv>=1)clippedFuel++;
                     double reconstructed=w.normalized().safety*e.riskWeighted+w.normalized().time*tv*distance+w.normalized().fuel*fv*distance;
                     if(Math.abs(comp.edgeCost(e,a.i,a.j,b.i,b.j,c.clampDay(time))-reconstructed)>1e-7*Math.max(1,reconstructed))throw new AssertionError("COMPOSITE_DECOMPOSITION");
@@ -86,6 +89,7 @@ public final class IntegrationAudit {
         double expected=0;if(p!=null)for(int k=1;k<p.size();k++)expected+=c.gridDistanceNm(p.get(k-1).i,p.get(k-1).j,p.get(k).i,p.get(k).j);
         unassessed+=Math.max(0,expected-length);length=expected;
         boolean complete=valid&&capture.failed==0&&capture.missing==0&&capture.unsupported==0&&unassessed<1e-7&&Math.abs(capture.total-length)<1e-7&&c.meetsArrivalDeadline(time);
+        if(seedMotion!=null) seedMotion.finish(complete,length,risk);
         double channelSum=Arrays.stream(capture.channels).sum();
         if(complete&&Math.abs(channelSum-risk)>1e-8*Math.max(1,risk))throw new AssertionError("CHANNEL_EXPOSURE_SUM");
         Map<String,Object>x=new LinkedHashMap<>();x.put("complete",complete);x.put("distance_nm",length);

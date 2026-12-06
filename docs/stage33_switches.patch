@@ -1,0 +1,59 @@
+--- src/main/java/Navigation/Navigation3D/HybridFSA3D.java
++++ src/overlays/ablation/java/Navigation/Navigation3D/HybridFSA3D.java
+@@ -81,6 +81,8 @@
+     private boolean enableForagingExploration = true; // 觅食队列的随机邻居探索
+     private boolean enablePreyInspection = true;      // 猎物侦察（Prey Inspection）
+     private boolean enableMultiplicativeSuccessorSelection = true;
++    private boolean enablePersonalSegmentPreference = true;
++    private boolean enableSharedSegmentPreference = true;
+     private Navigation.Navigation3D.fsa.FspoProbability.Mode successorFormula = Navigation.Navigation3D.fsa.FspoProbability.Mode.LEGACY;
+     public HybridFSA3D setSuccessorFormula(String mode) {
+         successorFormula = Navigation.Navigation3D.fsa.FspoProbability.Mode.valueOf(mode);
+@@ -360,6 +362,10 @@
+     public HybridFSA3D setEnableForagingImitation(boolean v) { enableForagingImitation = v; return this; }
+     public HybridFSA3D setEnableForagingExploration(boolean v) { enableForagingExploration = v; return this; }
+     public HybridFSA3D setEnablePreyInspection(boolean v) { enablePreyInspection = v; return this; }
++    public HybridFSA3D setEnablePersonalSegmentPreference(boolean v) { enablePersonalSegmentPreference = v; return this; }
++    public HybridFSA3D setEnableSharedSegmentPreference(boolean v) { enableSharedSegmentPreference = v; return this; }
++    public boolean isEnablePersonalSegmentPreference() { return enablePersonalSegmentPreference; }
++    public boolean isEnableSharedSegmentPreference() { return enableSharedSegmentPreference; }
+     public HybridFSA3D setEnableMultiplicativeSuccessorSelection(boolean v) {
+         enableMultiplicativeSuccessorSelection = v;
+         return this;
+@@ -624,7 +630,7 @@
+ 
+     private void runFsa(FsaContext ctx, ObjectiveEvaluator evaluator) throws Exception {
+         if (earlyInspection) {
+-            if (threadPoolSize != 1 || !enablePreyInspection || !reachableEscape || searchWorkLedger == null)
++            if (threadPoolSize != 1 || !reachableEscape || searchWorkLedger == null)
+                 throw new IllegalArgumentException("Early inspection requires the single-worker reachable inspection configuration");
+             ordinaryRoutesPriced = 0;
+             bestPricedCost = Double.POSITIVE_INFINITY;
+@@ -1569,10 +1575,12 @@
+             int ni = candidates.get(k)[0], nj = candidates.get(k)[1];
+ 
+             // 1) 个体经验：personalBestPath 中是否存在 (ci,cj)→(ni,nj) 这条边
+-            double selfAtt = selfAttraction(fish, ci, cj, ni, nj);
++            double selfAtt = enablePersonalSegmentPreference ? selfAttraction(fish, ci, cj, ni, nj) : 0.2;
++            if (!enablePersonalSegmentPreference) ctx.recordOperatorEvent("ablation_personal_pref_disabled");
+ 
+             // 2) 社会学习：精英解集中含该边的路径占比（默认 0.1）
+-            double socialAtt = !nonSwarmControl && socialActive ? elite.edgeFrequency(ci, cj, ni, nj, ctx.nx) : 0.1;
++            double socialAtt = (enableSharedSegmentPreference && !nonSwarmControl && socialActive) ? elite.edgeFrequency(ci, cj, ni, nj, ctx.nx) : 0.1;
++            if (!enableSharedSegmentPreference) ctx.recordOperatorEvent("ablation_shared_pref_disabled");
+             if(nonSwarmControl)ctx.recordOperatorEvent("nf_constant_social_cues");
+             else if(socialActive)ctx.recordOperatorEvent("swarm_elite_social_cues");
+ 
+@@ -1666,8 +1674,10 @@
+         double[] logs=new double[candidates.size()];double legacyMin=Double.POSITIVE_INFINITY,legacyMax=0;
+         for(int k=0;k<candidates.size();k++) {
+             int ni=candidates.get(k)[0],nj=candidates.get(k)[1];
+-            double self=selfAttraction(fish,ci,cj,ni,nj);
+-            double social=!nonSwarmControl&&socialActive?elite.edgeFrequency(ci,cj,ni,nj,ctx.nx):.1;
++            double self=enablePersonalSegmentPreference?selfAttraction(fish,ci,cj,ni,nj):.2;
++            if(!enablePersonalSegmentPreference)ctx.recordOperatorEvent("ablation_personal_pref_disabled");
++            double social=(enableSharedSegmentPreference&&!nonSwarmControl&&socialActive)?elite.edgeFrequency(ci,cj,ni,nj,ctx.nx):.1;
++            if(!enableSharedSegmentPreference)ctx.recordOperatorEvent("ablation_shared_pref_disabled");
+             if(nonSwarmControl)ctx.recordOperatorEvent("nf_constant_social_cues");
+             else if(socialActive)ctx.recordOperatorEvent("swarm_elite_social_cues");
+             double clearance=1;

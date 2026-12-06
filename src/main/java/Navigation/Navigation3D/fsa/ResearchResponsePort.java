@@ -150,6 +150,9 @@ public final class ResearchResponsePort {
                 if(vg<=0||!Double.isFinite(vg))return EdgeSampler.EdgeResult.invalid();
                 double dt=Math.min(remaining*1852/vg/3600,(day+1)*24.-c.departureOffsetHours-elapsed);
                 if(dt<=0)throw new IllegalStateException("CLOCK_NO_PROGRESS");double nm=vg*dt*3600/1852;
+                if(Navigation.Navigation3D.MotionSeed.scanning()){
+                    Navigation.Navigation3D.MotionSeed.observeChord(nm,f.waveHeightData[i][q],f.wavePeriodData[i][q],speed.waterSpeed,speed.headingDeg,f.waveDirData[i][q]);
+                }
                 if(need.needSafety) {
                     double H=f.waveHeightData[i][q],wd=f.waveDirData[i][q],Tp=f.wavePeriodData[i][q];
                     Response r;Request request=null;
@@ -161,6 +164,7 @@ public final class ResearchResponsePort {
                         try {r=s.provider.response(request);if(r==null)r=Response.unavailable(Status.CONTRACT_FAILURE,"PROVIDER_RETURNED_NULL");}
                         catch(RuntimeException e) {throw e;} // Resource control and genuine provider faults are not physical response labels.
                     }
+                    if(request!=null && isPriced(r.status)) Navigation.Navigation3D.MotionSeed.observeSeed(request.H,request.Tp,request.U,request.heading,request.waveFrom,r.cost);
                     s.lastEdgeCoverage.add(nm,r);
                     if(r.status==Status.MISSING_RESPONSE&&request!=null)s.missingRequests.putIfAbsent(request.key(),request);
                     if(isPriced(r.status))risk+=r.cost*nm;

@@ -1,0 +1,109 @@
+{
+  "scope": "Unified stage-29 CB regime-matched ablation study (Plan A+)",
+  "order_seed": 33261203,
+  "full_matches_count": 120,
+  "ablation_runs_count": 648,
+  "early_stage_runs": 312,
+  "swarm_iter_runs": 336,
+  "routes": [
+    "R03",
+    "R05"
+  ],
+  "cases": [
+    "R03_DEC25_B",
+    "R03_JUL25_B",
+    "R03_MAR26_B",
+    "R03_SEP25_B",
+    "R05_DEC25_B",
+    "R05_JUL25_B",
+    "R05_MAR26_B",
+    "R05_SEP25_B"
+  ],
+  "periods": [
+    "DEC25",
+    "JUL25",
+    "MAR26",
+    "SEP25"
+  ],
+  "seeds": [
+    53211001,
+    53211002,
+    53211003
+  ],
+  "goals": [
+    "VT",
+    "EC",
+    "MMC",
+    "CEV",
+    "CC"
+  ],
+  "variant_goals": {
+    "MINUS_WAVE_INIT": [
+      "VT",
+      "EC",
+      "MMC",
+      "CEV",
+      "CC"
+    ],
+    "MINUS_EARLY_INSP": [
+      "VT",
+      "EC",
+      "MMC",
+      "CEV",
+      "CC"
+    ],
+    "MINUS_EARLY_BOTH": [
+      "MMC",
+      "CEV",
+      "CC"
+    ],
+    "MINUS_LL": [
+      "VT",
+      "EC"
+    ],
+    "MINUS_AV": [
+      "VT",
+      "EC"
+    ],
+    "MINUS_FG": [
+      "VT",
+      "EC"
+    ],
+    "MINUS_ER": [
+      "VT",
+      "EC"
+    ],
+    "CORE": [
+      "VT",
+      "EC"
+    ],
+    "MINUS_PERSONAL": [
+      "VT",
+      "EC"
+    ],
+    "MINUS_SHARED": [
+      "VT",
+      "EC"
+    ]
+  },
+  "budgets_cpu_s": [
+    10,
+    30,
+    60,
+    120
+  ],
+  "search_caps": {
+    "work": 300000,
+    "iterations": 500,
+    "millis": 120000,
+    "population": 50,
+    "independent_run_cache": true
+  },
+  "source_hashes": {
+    "stage32_registry_sha256": "1b21bea5233b7163da2253e2edcd1dfa9503eba4cdc8b1a979c41e3b4d72fa3a",
+    "stage32_jobs_sha256": "4a48c3f9ce44f08d50d6516df2c0aa1d9034ab438ac0641a6dcd96070e2ed15c",
+    "proposed_full_matches_sha256": "2b698ef89ff84310c1104e9413c23b1ed306050a81a0a3b41211d89bfd1c449b",
+    "ablation_jobs_sha256": "c85dff2f5ea8964ed865b7f5363c65c51fd12b032c84c8aebd9060ab9aeb47e2",
+    "overlay_sha256": "f4bd9b23226d34b21e46f43f7a8977e59557f1b7d427f20b7bc90c48d526f725"
+  }
+}

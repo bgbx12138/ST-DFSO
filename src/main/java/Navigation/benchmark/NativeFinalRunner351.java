@@ -33,6 +33,9 @@ public final class NativeFinalRunner351 {
     public static void main(String[] args)throws Exception{
         Map<String,String> o=new HashMap<>();for(int i=0;i<args.length;i+=2){need(i+1<args.length&&args[i].startsWith("--")&&o.put(args[i].substring(2),args[i+1])==null,"OPTIONS337");}
         String scene=o.get("scenario"),algorithm=o.get("algorithm"),arm=o.get("arm"),runId=o.get("run-id"),goalName=o.get("objective");
+        boolean earlyInspection = "true".equals(o.get("early-inspection"));
+        need(!o.containsKey("early-inspection") || (earlyInspection && "FSA_SELECTED".equals(algorithm)
+                && "OFF_SF".equals(arm)), "EARLY_INSPECTION_FULL_ST_DFSO_ONLY");
         need(Arrays.asList("FSA_SELECTED","WINDOW_ILS","ACO","ASV_IAFSA").contains(algorithm),"METHOD337");need(Arrays.asList("OFF_SF","MINUS_LL","MINUS_AV","MINUS_FG","MINUS_ER","CORE").contains(arm),"FINAL_ARM337");
         need(Arrays.asList("TIME","FUEL","SAFETY_DENSITY","SAFETY_EXPOSURE","COMPOSITE").contains(goalName),"RISK_GOALS337");need("false".equals(System.getProperty("nav220.screen")),"COMMON337_SCREEN_FALSE");
         Path out=Paths.get(o.get("output"));Files.createDirectory(out);long random=Long.parseLong(o.get("seed")),cap=Long.parseLong(o.get("subsegments")),millis=Long.parseLong(o.get("millis"));int population=Integer.parseInt(o.get("population")),iterations=Integer.parseInt(o.get("iterations"));
@@ -43,6 +46,10 @@ public final class NativeFinalRunner351 {
         List<GridPoint> seed=Arrays.asList(J.readValue(Paths.get(o.get("seed-json")).toFile(),GridPoint[].class));FullRouteAudit211.configure(seed);System.setProperty("nav211.searchMillis",Long.toString(millis));CandidateEvaluation217.reset();CandidateScreen220.reset();AvailabilityLauncher211.mark("SEED_AUDIT");
         HybridFSA3D.ObjectiveMode goal=HybridFSA3D.ObjectiveMode.valueOf(goalName);ObjectiveWeights weights=goal==HybridFSA3D.ObjectiveMode.COMPOSITE?BenchmarkLauncher.COMPOSITE_W:null;double kappa=scene.equals("S6")?1.5:2.;
         try(PathEvaluator raw=new PathEvaluator(cfg)){
+            List<GridPoint> dense = Arrays.asList(J.readValue(Paths.get("config/seed_routes/"+scene+".json").toFile(),GridPoint[].class));
+            List<GridPoint> generatedSeed = new HybridFSA3D(cfg).pilotSimplify(dense, IntegrationAudit.context(raw));
+            need(generatedSeed.equals(seed), "PILOT_COMMON_SIMPLIFIED_SEED");
+            J.writeValue(out.resolve("simplified_seed_witness.json").toFile(), generatedSeed);
             double max=raw.configureDistanceBudgetFromSeed(seed,kappa);Map<String,Object> before=audit(raw,seed,max);double seedCost=((Number)((Map)before.get("native_five_goal_costs")).get(goalName)).doubleValue();
             J.writeValue(out.resolve("seed_audit.json").toFile(),before);J.writeValue(out.resolve("seed_points.json").toFile(),seed);
             FsaContext context=IntegrationAudit.context(raw);String revision=ComponentProcessProvider211.CURRENT.revision,normalizer=ExternalEvaluationScope251.normalizerFingerprint(context,BenchmarkLauncher.COMPOSITE_W);
@@ -53,7 +60,11 @@ public final class NativeFinalRunner351 {
             try{
                 if(algorithm.equals("FSA_SELECTED")){
                     HybridFSA3D f=new HybridFSA3D(cfg).setObjectiveMode(goal).setObjectiveWeights(weights).setPopulationSize(population).setMaxIterations(iterations).setThreadPoolSize(1).setBaseSeed(random).setSeedPath(seed).setRouteDistanceBudgetMultiplier(kappa).setSearchWorkLedger(run.ledger).setV5ExperimentContract(true).setImprovementWallMillis(millis).setMeasureSearchCpu(true);
-                    FinalArm351.configure(f,arm);fsaFlags=AvailabilityLauncher211.flags(f);AvailabilityLauncher211.mark("SEARCH_EXECUTE");
+                    FinalArm351.configure(f,arm);
+                    f.setEarlyInspection(earlyInspection);
+                    fsaFlags=AvailabilityLauncher211.flags(f);
+                    if (earlyInspection) fsaFlags.put("earlyInspectionEveryPricedRoutes",8);
+                    AvailabilityLauncher211.mark("SEARCH_EXECUTE");
                     try{f.execute();}catch(Exception error){
                         TruthBudgetStop211 stop=TruthBudgetStop211.find(error);
                         boolean noBest=f.getBestPath()==null||f.getBestPath().size()<2||!Double.isFinite(f.getBestCost())||f.getBestCost()>=1e17;

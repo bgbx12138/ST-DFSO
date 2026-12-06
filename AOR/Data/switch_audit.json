@@ -1,0 +1,461 @@
+{
+  "MINUS_LL__VT": {
+    "runs": 24,
+    "evals_sum": 17013,
+    "operator_totals": {
+      "region_local_submitted": 192,
+      "early_inspection_opportunities": 1649,
+      "lateral_line_candidate_cues": 0,
+      "adaptive_vision_checks": 364,
+      "scattered_foraging_departures": 17836,
+      "foraging_imitation_attempts": 5460,
+      "prey_inspection_events": 55,
+      "escape_response_events": 32,
+      "swarm_elite_social_cues": 120033136,
+      "ablation_personal_pref_disabled": 0,
+      "ablation_shared_pref_disabled": 0
+    }
+  },
+  "MINUS_SHARED__VT": {
+    "runs": 24,
+    "evals_sum": 16849,
+    "operator_totals": {
+      "region_local_submitted": 192,
+      "early_inspection_opportunities": 1648,
+      "lateral_line_candidate_cues": 144853781,
+      "adaptive_vision_checks": 365,
+      "scattered_foraging_departures": 17885,
+      "foraging_imitation_attempts": 5475,
+      "prey_inspection_events": 54,
+      "escape_response_events": 33,
+      "swarm_elite_social_cues": 120607231,
+      "ablation_personal_pref_disabled": 0,
+      "ablation_shared_pref_disabled": 144853781
+    }
+  },
+  "CORE__VT": {
+    "runs": 24,
+    "evals_sum": 7882,
+    "operator_totals": {
+      "region_local_submitted": 192,
+      "early_inspection_opportunities": 758,
+      "lateral_line_candidate_cues": 0,
+      "adaptive_vision_checks": 0,
+      "scattered_foraging_departures": 0,
+      "foraging_imitation_attempts": 0,
+      "prey_inspection_events": 0,
+      "escape_response_events": 0,
+      "swarm_elite_social_cues": 9872376514,
+      "ablation_personal_pref_disabled": 0,
+      "ablation_shared_pref_disabled": 0
+    }
+  },
+  "MINUS_WAVE_INIT__VT": {
+    "runs": 24,
+    "evals_sum": 19142,
+    "operator_totals": {
+      "region_local_submitted": 0,
+      "early_inspection_opportunities": 1866,
+      "lateral_line_candidate_cues": 159484208,
+      "adaptive_vision_checks": 432,
+      "scattered_foraging_departures": 21168,
+      "foraging_imitation_attempts": 6480,
+      "prey_inspection_events": 73,
+      "escape_response_events": 32,
+      "swarm_elite_social_cues": 136408645,
+      "ablation_personal_pref_disabled": 0,
+      "ablation_shared_pref_disabled": 0
+    }
+  },
+  "MINUS_ER__VT": {
+    "runs": 24,
+    "evals_sum": 17204,
+    "operator_totals": {
+      "region_local_submitted": 192,
+      "early_inspection_opportunities": 1677,
+      "lateral_line_candidate_cues": 152877498,
+      "adaptive_vision_checks": 359,
+      "scattered_foraging_departures": 17591,
+      "foraging_imitation_attempts": 5385,
+      "prey_inspection_events": 0,
+      "escape_response_events": 0,
+      "swarm_elite_social_cues": 128630948,
+      "ablation_personal_pref_disabled": 0,
+      "ablation_shared_pref_disabled": 0
+    }
+  },
+  "MINUS_PERSONAL__VT": {
+    "runs": 24,
+    "evals_sum": 17007,
+    "operator_totals": {
+      "region_local_submitted": 192,
+      "early_inspection_opportunities": 1649,
+      "lateral_line_candidate_cues": 146192598,
+      "adaptive_vision_checks": 363,
+      "scattered_foraging_departures": 17787,
+      "foraging_imitation_attempts": 5445,
+      "prey_inspection_events": 57,
+      "escape_response_events": 33,
+      "swarm_elite_social_cues": 121863937,
+      "ablation_personal_pref_disabled": 146192598,
+      "ablation_shared_pref_disabled": 0
+    }
+  },
+  "MINUS_AV__VT": {
+    "runs": 24,
+    "evals_sum": 16586,
+    "operator_totals": {
+      "region_local_submitted": 192,
+      "early_inspection_opportunities": 1642,
+      "lateral_line_candidate_cues": 130504573,
+      "adaptive_vision_checks": 0,
+      "scattered_foraging_departures": 17346,
+      "foraging_imitation_attempts": 5310,
+      "prey_inspection_events": 54,
+      "escape_response_events": 27,
+      "swarm_elite_social_cues": 105263874,
+      "ablation_personal_pref_disabled": 0,
+      "ablation_shared_pref_disabled": 0
+    }
+  },
+  "MINUS_FG__VT": {
+    "runs": 24,
+    "evals_sum": 14758,
+    "operator_totals": {
+      "region_local_submitted": 192,
+      "early_inspection_opportunities": 1370,
+      "lateral_line_candidate_cues": 906884567,
+      "adaptive_vision_checks": 556,
+      "scattered_foraging_departures": 0,
+      "foraging_imitation_attempts": 0,
+      "prey_inspection_events": 115,
+      "escape_response_events": 89,
+      "swarm_elite_social_cues": 842305748,
+      "ablation_personal_pref_disabled": 0,
+      "ablation_shared_pref_disabled": 0
+    }
+  },
+  "MINUS_EARLY_INSP__VT": {
+    "runs": 24,
+    "evals_sum": 16821,
+    "operator_totals": {
+      "region_local_submitted": 192,
+      "early_inspection_opportunities": 0,
+      "lateral_line_candidate_cues": 163198330,
+      "adaptive_vision_checks": 373,
+      "scattered_foraging_departures": 18277,
+      "foraging_imitation_attempts": 5595,
+      "prey_inspection_events": 72,
+      "escape_response_events": 31,
+      "swarm_elite_social_cues": 138503137,
+      "ablation_personal_pref_disabled": 0,
+      "ablation_shared_pref_disabled": 0
+    }
+  },
+  "MINUS_EARLY_INSP__MMC": {
+    "runs": 24,
+    "evals_sum": 310,
+    "operator_totals": {
+      "region_local_submitted": 170,
+      "early_inspection_opportunities": 0,
+      "lateral_line_candidate_cues": 361025,
+      "adaptive_vision_checks": 1,
+      "scattered_foraging_departures": 49,
+      "foraging_imitation_attempts": 15,
+      "prey_inspection_events": 0,
+      "escape_response_events": 0,
+      "swarm_elite_social_cues": 0,
+      "ablation_personal_pref_disabled": 0,
+      "ablation_shared_pref_disabled": 0
+    }
+  },
+  "MINUS_EARLY_BOTH__MMC": {
+    "runs": 24,
+    "evals_sum": 956,
+    "operator_totals": {
+      "region_local_submitted": 0,
+      "early_inspection_opportunities": 0,
+      "lateral_line_candidate_cues": 2890444,
+      "adaptive_vision_checks": 7,
+      "scattered_foraging_departures": 392,
+      "foraging_imitation_attempts": 120,
+      "prey_inspection_events": 0,
+      "escape_response_events": 0,
+      "swarm_elite_social_cues": 0,
+      "ablation_personal_pref_disabled": 0,
+      "ablation_shared_pref_disabled": 0
+    }
+  },
+  "MINUS_WAVE_INIT__MMC": {
+    "runs": 24,
+    "evals_sum": 956,
+    "operator_totals": {
+      "region_local_submitted": 0,
+      "early_inspection_opportunities": 0,
+      "lateral_line_candidate_cues": 2890444,
+      "adaptive_vision_checks": 5,
+      "scattered_foraging_departures": 392,
+      "foraging_imitation_attempts": 120,
+      "prey_inspection_events": 0,
+      "escape_response_events": 0,
+      "swarm_elite_social_cues": 0,
+      "ablation_personal_pref_disabled": 0,
+      "ablation_shared_pref_disabled": 0
+    }
+  },
+  "MINUS_EARLY_INSP__CC": {
+    "runs": 24,
+    "evals_sum": 305,
+    "operator_totals": {
+      "region_local_submitted": 171,
+      "early_inspection_opportunities": 0,
+      "lateral_line_candidate_cues": 361025,
+      "adaptive_vision_checks": 0,
+      "scattered_foraging_departures": 49,
+      "foraging_imitation_attempts": 15,
+      "prey_inspection_events": 0,
+      "escape_response_events": 0,
+      "swarm_elite_social_cues": 0,
+      "ablation_personal_pref_disabled": 0,
+      "ablation_shared_pref_disabled": 0
+    }
+  },
+  "MINUS_EARLY_BOTH__CC": {
+    "runs": 24,
+    "evals_sum": 916,
+    "operator_totals": {
+      "region_local_submitted": 0,
+      "early_inspection_opportunities": 0,
+      "lateral_line_candidate_cues": 2890444,
+      "adaptive_vision_checks": 0,
+      "scattered_foraging_departures": 392,
+      "foraging_imitation_attempts": 120,
+      "prey_inspection_events": 0,
+      "escape_response_events": 0,
+      "swarm_elite_social_cues": 0,
+      "ablation_personal_pref_disabled": 0,
+      "ablation_shared_pref_disabled": 0
+    }
+  },
+  "MINUS_WAVE_INIT__CC": {
+    "runs": 24,
+    "evals_sum": 916,
+    "operator_totals": {
+      "region_local_submitted": 0,
+      "early_inspection_opportunities": 0,
+      "lateral_line_candidate_cues": 2890444,
+      "adaptive_vision_checks": 0,
+      "scattered_foraging_departures": 392,
+      "foraging_imitation_attempts": 120,
+      "prey_inspection_events": 0,
+      "escape_response_events": 0,
+      "swarm_elite_social_cues": 0,
+      "ablation_personal_pref_disabled": 0,
+      "ablation_shared_pref_disabled": 0
+    }
+  },
+  "MINUS_EARLY_BOTH__CEV": {
+    "runs": 24,
+    "evals_sum": 956,
+    "operator_totals": {
+      "region_local_submitted": 0,
+      "early_inspection_opportunities": 0,
+      "lateral_line_candidate_cues": 2890444,
+      "adaptive_vision_checks": 7,
+      "scattered_foraging_departures": 392,
+      "foraging_imitation_attempts": 120,
+      "prey_inspection_events": 0,
+      "escape_response_events": 0,
+      "swarm_elite_social_cues": 0,
+      "ablation_personal_pref_disabled": 0,
+      "ablation_shared_pref_disabled": 0
+    }
+  },
+  "MINUS_EARLY_INSP__CEV": {
+    "runs": 24,
+    "evals_sum": 315,
+    "operator_totals": {
+      "region_local_submitted": 175,
+      "early_inspection_opportunities": 0,
+      "lateral_line_candidate_cues": 361025,
+      "adaptive_vision_checks": 1,
+      "scattered_foraging_departures": 49,
+      "foraging_imitation_attempts": 15,
+      "prey_inspection_events": 0,
+      "escape_response_events": 0,
+      "swarm_elite_social_cues": 0,
+      "ablation_personal_pref_disabled": 0,
+      "ablation_shared_pref_disabled": 0
+    }
+  },
+  "MINUS_WAVE_INIT__CEV": {
+    "runs": 24,
+    "evals_sum": 956,
+    "operator_totals": {
+      "region_local_submitted": 0,
+      "early_inspection_opportunities": 0,
+      "lateral_line_candidate_cues": 2890444,
+      "adaptive_vision_checks": 8,
+      "scattered_foraging_departures": 392,
+      "foraging_imitation_attempts": 120,
+      "prey_inspection_events": 0,
+      "escape_response_events": 0,
+      "swarm_elite_social_cues": 0,
+      "ablation_personal_pref_disabled": 0,
+      "ablation_shared_pref_disabled": 0
+    }
+  },
+  "MINUS_ER__EC": {
+    "runs": 24,
+    "evals_sum": 17021,
+    "operator_totals": {
+      "region_local_submitted": 192,
+      "early_inspection_opportunities": 1681,
+      "lateral_line_candidate_cues": 150489633,
+      "adaptive_vision_checks": 367,
+      "scattered_foraging_departures": 17983,
+      "foraging_imitation_attempts": 5505,
+      "prey_inspection_events": 0,
+      "escape_response_events": 0,
+      "swarm_elite_social_cues": 126174284,
+      "ablation_personal_pref_disabled": 0,
+      "ablation_shared_pref_disabled": 0
+    }
+  },
+  "CORE__EC": {
+    "runs": 24,
+    "evals_sum": 8004,
+    "operator_totals": {
+      "region_local_submitted": 192,
+      "early_inspection_opportunities": 774,
+      "lateral_line_candidate_cues": 0,
+      "adaptive_vision_checks": 0,
+      "scattered_foraging_departures": 0,
+      "foraging_imitation_attempts": 0,
+      "prey_inspection_events": 0,
+      "escape_response_events": 0,
+      "swarm_elite_social_cues": 9947440691,
+      "ablation_personal_pref_disabled": 0,
+      "ablation_shared_pref_disabled": 0
+    }
+  },
+  "MINUS_LL__EC": {
+    "runs": 24,
+    "evals_sum": 16914,
+    "operator_totals": {
+      "region_local_submitted": 192,
+      "early_inspection_opportunities": 1647,
+      "lateral_line_candidate_cues": 0,
+      "adaptive_vision_checks": 362,
+      "scattered_foraging_departures": 17738,
+      "foraging_imitation_attempts": 5430,
+      "prey_inspection_events": 53,
+      "escape_response_events": 34,
+      "swarm_elite_social_cues": 118841560,
+      "ablation_personal_pref_disabled": 0,
+      "ablation_shared_pref_disabled": 0
+    }
+  },
+  "MINUS_EARLY_INSP__EC": {
+    "runs": 24,
+    "evals_sum": 16538,
+    "operator_totals": {
+      "region_local_submitted": 192,
+      "early_inspection_opportunities": 0,
+      "lateral_line_candidate_cues": 161296208,
+      "adaptive_vision_checks": 370,
+      "scattered_foraging_departures": 18130,
+      "foraging_imitation_attempts": 5550,
+      "prey_inspection_events": 79,
+      "escape_response_events": 30,
+      "swarm_elite_social_cues": 136532216,
+      "ablation_personal_pref_disabled": 0,
+      "ablation_shared_pref_disabled": 0
+    }
+  },
+  "MINUS_WAVE_INIT__EC": {
+    "runs": 24,
+    "evals_sum": 19109,
+    "operator_totals": {
+      "region_local_submitted": 0,
+      "early_inspection_opportunities": 1871,
+      "lateral_line_candidate_cues": 159175055,
+      "adaptive_vision_checks": 437,
+      "scattered_foraging_departures": 21413,
+      "foraging_imitation_attempts": 6555,
+      "prey_inspection_events": 75,
+      "escape_response_events": 31,
+      "swarm_elite_social_cues": 136025487,
+      "ablation_personal_pref_disabled": 0,
+      "ablation_shared_pref_disabled": 0
+    }
+  },
+  "MINUS_AV__EC": {
+    "runs": 24,
+    "evals_sum": 16653,
+    "operator_totals": {
+      "region_local_submitted": 192,
+      "early_inspection_opportunities": 1639,
+      "lateral_line_candidate_cues": 130338474,
+      "adaptive_vision_checks": 0,
+      "scattered_foraging_departures": 17346,
+      "foraging_imitation_attempts": 5310,
+      "prey_inspection_events": 55,
+      "escape_response_events": 28,
+      "swarm_elite_social_cues": 105097775,
+      "ablation_personal_pref_disabled": 0,
+      "ablation_shared_pref_disabled": 0
+    }
+  },
+  "MINUS_PERSONAL__EC": {
+    "runs": 24,
+    "evals_sum": 16910,
+    "operator_totals": {
+      "region_local_submitted": 192,
+      "early_inspection_opportunities": 1648,
+      "lateral_line_candidate_cues": 143715889,
+      "adaptive_vision_checks": 368,
+      "scattered_foraging_departures": 18032,
+      "foraging_imitation_attempts": 5520,
+      "prey_inspection_events": 55,
+      "escape_response_events": 30,
+      "swarm_elite_social_cues": 119316927,
+      "ablation_personal_pref_disabled": 143715889,
+      "ablation_shared_pref_disabled": 0
+    }
+  },
+  "MINUS_FG__EC": {
+    "runs": 24,
+    "evals_sum": 14775,
+    "operator_totals": {
+      "region_local_submitted": 192,
+      "early_inspection_opportunities": 1368,
+      "lateral_line_candidate_cues": 920351256,
+      "adaptive_vision_checks": 572,
+      "scattered_foraging_departures": 0,
+      "foraging_imitation_attempts": 0,
+      "prey_inspection_events": 120,
+      "escape_response_events": 89,
+      "swarm_elite_social_cues": 855772239,
+      "ablation_personal_pref_disabled": 0,
+      "ablation_shared_pref_disabled": 0
+    }
+  },
+  "MINUS_SHARED__EC": {
+    "runs": 24,
+    "evals_sum": 16841,
+    "operator_totals": {
+      "region_local_submitted": 192,
+      "early_inspection_opportunities": 1648,
+      "lateral_line_candidate_cues": 144053622,
+      "adaptive_vision_checks": 369,
+      "scattered_foraging_departures": 18081,
+      "foraging_imitation_attempts": 5535,
+      "prey_inspection_events": 55,
+      "escape_response_events": 30,
+      "swarm_elite_social_cues": 119738273,
+      "ablation_personal_pref_disabled": 0,
+      "ablation_shared_pref_disabled": 144053622
+    }
+  }
+}

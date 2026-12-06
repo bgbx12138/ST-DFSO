@@ -164,6 +164,17 @@ public class HybridFSA3D {
     // 结果
     private List<GridPoint> bestPath = new ArrayList<>();
     private double bestCost = Double.POSITIVE_INFINITY;
+    private boolean earlyInspection;
+    private int ordinaryRoutesPriced;
+    private Random earlyInspectionRng;
+    private List<GridPoint> bestPricedPath;
+    private double bestPricedCost;
+    private List<GridPoint> earlyImprovement;
+    private double earlyImprovementCost;
+
+    public void setEarlyInspection(boolean enabled) {
+        earlyInspection = enabled;
+    }
     private double seedCost = Double.POSITIVE_INFINITY;
     private final List<Double> convergenceHistory = new ArrayList<>();
     private long wallClockMs;
@@ -551,6 +562,45 @@ public class HybridFSA3D {
 
     private double scoreCandidateRoute(FsaContext ctx, ObjectiveEvaluator evaluator,
                                        List<GridPoint> path) {
+        double cost = priceRoute(ctx, evaluator, path);
+        if (earlyInspection && Double.isFinite(cost) && cost >= 0 && cost < 1e17) {
+            if (cost < bestPricedCost) {
+                bestPricedPath = new ArrayList<>(path);
+                bestPricedCost = cost;
+            }
+            if (++ordinaryRoutesPriced % 8 == 0 && !searchWorkLedger.shouldStopSearch()
+                    && bestPricedPath.size() >= 4) {
+                ctx.recordOperatorEvent("early_inspection_opportunities");
+                List<GridPoint> local = sampleInspectionPath(bestPricedPath, earlyInspectionRng, ctx, true);
+                if (local != null) {
+                    ctx.recordOperatorEvent("early_inspection_route_probes");
+                    double localCost = priceRoute(ctx, evaluator, local);
+                    if (Double.isFinite(localCost) && localCost < bestPricedCost * 0.999
+                            && searchWorkLedger.timingAllowed()) {
+                        earlyImprovement = new ArrayList<>(local);
+                        bestPricedPath = earlyImprovement;
+                        earlyImprovementCost = bestPricedCost = localCost;
+                        ctx.recordOperatorEvent("early_inspection_improvements");
+                    }
+                }
+            }
+        }
+        return cost;
+    }
+
+    // Only the single ordinary worker touches proposal state during a generation.
+    // Publish to the swarm on the coordinator after initialisation or after workers join.
+    private void publishEarlyInspection(FsaContext ctx, EliteArchive elite) {
+        if (earlyImprovement != null && earlyImprovementCost < bestCost) {
+            bestPath = new ArrayList<>(earlyImprovement);
+            bestCost = earlyImprovementCost;
+            elite.offer(bestPath, bestCost, ctx.ny, ctx.nx);
+            publishMigrationIncumbent();
+        }
+        earlyImprovement = null;
+    }
+
+    private double priceRoute(FsaContext ctx, ObjectiveEvaluator evaluator, List<GridPoint> path) {
         if(alarmWrap!=null)alarmWrap.ordinaryEvaluation();
         if(passage!=null)passage.ordinaryEvaluation();
         if(migration!=null)migration.ordinaryEvaluation();
@@ -573,6 +623,15 @@ public class HybridFSA3D {
     }
 
     private void runFsa(FsaContext ctx, ObjectiveEvaluator evaluator) throws Exception {
+        if (earlyInspection) {
+            if (threadPoolSize != 1 || !enablePreyInspection || !reachableEscape || searchWorkLedger == null)
+                throw new IllegalArgumentException("Early inspection requires the single-worker reachable inspection configuration");
+            ordinaryRoutesPriced = 0;
+            bestPricedCost = Double.POSITIVE_INFINITY;
+            bestPricedPath = null;
+            earlyImprovement = null;
+            earlyInspectionRng = new Random(baseSeed ^ 0x6913D15CL);
+        }
         if(segmentLateralLine && (!legalSuccessorCandidates || successorFormula==Navigation.Navigation3D.fsa.FspoProbability.Mode.LEGACY))
             throw new IllegalArgumentException("segment lateral line requires legal candidates and a refined FSPO formula");
         if(reachableEscape&&!legalSuccessorCandidates)throw new IllegalArgumentException("reachable escape requires common legal geometry");
@@ -653,11 +712,34 @@ public class HybridFSA3D {
             seedCost = scoreCandidateRoute(ctx, evaluator, seedPath);
             if (Double.isFinite(seedCost)) {
                 // 鱼 0：精确复制；部分鱼用随机游走增加种群多样性；其余：种子扰动版
+                String regionMode = System.getProperty("pilot.regions", "off");
+                SectionSearch sections = regionMode.equals("off") ? null
+                        : new SectionSearch(seedPath, seedCost, baseSeed, ctx, activeRouteDistanceBudgetNm, regionMode);
+                if (sections != null) System.out.printf("REGION_ANCHORS a=%d b=%d%n", sections.anchor(0), sections.anchor(1));
+                List<GridPoint> initialBest = seedPath;
+                double initialBestCost = seedCost;
                 for (int i = 0; i < populationSize
                         && (searchWorkLedger == null || !searchWorkLedger.shouldStopSearch()); i++) {
                     Fish f = fishes.get(i);
                     List<GridPoint> init;
-                    if (i == 0) {
+                    SectionSearch.Trial trial = null;
+                    if (sections != null && sections.handles(i)) {
+                        trial = sections.propose();
+                        if (trial == null) {
+                            ctx.recordOperatorEvent("region_no_option");
+                            f.update(new ArrayList<>(seedPath), seedCost);
+                            continue;
+                        }
+                        init = trial.route;
+                        boolean joined = trial.group == -1;
+                        ctx.recordOperatorEvent(joined ? "region_combo_submitted" : "region_local_submitted");
+                        int slotA = sections.anchor(0), slotB = sections.anchor(1);
+                        GridPoint pointA = slotA < 0 ? null : init.get(slotA);
+                        GridPoint pointB = slotB < 0 ? null : init.get(slotB);
+                        System.out.printf("REGION_TRIAL slot=%d group=%d parentA=%d parentB=%d aRow=%d aCol=%d bRow=%d bCol=%d nano=%d%n",
+                                i, trial.group, trial.firstParent, trial.secondParent, pointA == null ? -1 : pointA.i,
+                                pointA == null ? -1 : pointA.j, pointB == null ? -1 : pointB.i, pointB == null ? -1 : pointB.j, System.nanoTime());
+                    } else if (i == 0) {
                         init = new ArrayList<>(seedPath);
                     } else if (i % 10 == 0) {
                         // 随机游走（10%）：产生与 Dijkstra 不同的路径，增加搜索空间
@@ -666,6 +748,26 @@ public class HybridFSA3D {
                         init = perturbPath(seedPath, f.rng);
                     }
                     double c = scoreCandidateRoute(ctx, evaluator, init);
+                    if (trial != null) {
+                        boolean timely = searchWorkLedger == null || searchWorkLedger.timingAllowed();
+                        boolean complete = Double.isFinite(c) && c >= 0 && c < 1e17;
+                        sections.record(trial, i, c, timely);
+                        boolean joins = trial.group == -1;
+                        if (complete) ctx.recordOperatorEvent(joins ? "region_combo_scored" : "region_local_scored");
+                        boolean keep = complete && timely && c < seedCost && (!joins || c < initialBestCost);
+                        boolean record = keep && c < initialBestCost;
+                        System.out.printf(java.util.Locale.ROOT, "REGION_SCORE slot=%d value=%.17g timely=%b initRecord=%b nano=%d%n",
+                                i, c, timely, record, System.nanoTime());
+                        if (record) {
+                            initialBestCost = c;
+                            initialBest = init;
+                            ctx.recordOperatorEvent(joins ? "region_combo_init_record" : "region_local_init_record");
+                        }
+                        if (!keep) {
+                            init = new ArrayList<>(seedPath);
+                            c = seedCost;
+                        }
+                    }
                     // Initialization deletion has a known evaluated parent; random walk does not.
                     if(actionTransfer!=null && i!=0 && i%10!=0)
                         actionTransfer.observe(f.id,seedPath,seedCost,init,c);
@@ -675,8 +777,8 @@ public class HybridFSA3D {
                     }
                     f.update(init, c);
                 }
-                bestCost = seedCost;
-                bestPath = new ArrayList<>(seedPath);
+                bestCost = initialBestCost;
+                bestPath = new ArrayList<>(initialBest);
                 publishMigrationIncumbent();
                 System.out.printf("[HybridFSA] 种子路径注入（全群播种）: 代价=%.4f, 点数=%d%n",
                         seedCost, seedPath.size());
@@ -690,8 +792,13 @@ public class HybridFSA3D {
             List<Double> seedCosts = new ArrayList<>();
             seedList.add(new ArrayList<>(seedPath));
             seedCosts.add(seedCost);
+            if (bestCost < seedCost && !bestPath.equals(seedPath)) {
+                seedList.add(new ArrayList<>(bestPath));
+                seedCosts.add(bestCost);
+            }
             elite.rebuildFrom(seedList, seedCosts, ctx.ny, ctx.nx);
         }
+        if (earlyInspection) publishEarlyInspection(ctx, elite);
 
         convergenceHistory.clear();
         searchMilestones.clear();recordSearchMilestone(true);
@@ -898,6 +1005,7 @@ public class HybridFSA3D {
                     }
                 }
                 headingPending.clear();passagePending.clear();migrationPending.clear();renewalPending.clear();
+                if (earlyInspection) publishEarlyInspection(ctx, elite);
                 // All ordinary workers are joined before a cooperation-only sampling deadline.
                 runConditionalSlots(fishes,iter);
                 // [DISABLED] 时空经验记忆回写
@@ -1828,54 +1936,50 @@ public class HybridFSA3D {
         return choices;
     }
 
+    public List<GridPoint> pilotSimplify(List<GridPoint> points, FsaContext ctx) {
+        return postProcessPath(points, ctx);
+    }
+
+    private List<GridPoint> sampleInspectionPath(List<GridPoint> parent, Random rng, FsaContext ctx, boolean early) {
+        int idx = 1 + rng.nextInt(parent.size() - 2);
+        GridPoint anchor = parent.get(idx);
+        int radius = Math.max(3, (int)(visualRange * 1.5));
+        int maxJump = Math.max(2, (int)Math.ceil(visualRange));
+        GridPoint replacement;
+        if (reachableEscape) {
+            List<GridPoint> choices = jointReplacementCandidates(parent, idx, radius, maxJump, ctx);
+            if (choices.isEmpty()) return null;
+            replacement = choices.get(rng.nextInt(choices.size()));
+            ctx.recordOperatorEvent(early ? "early_inspection_reachable_samples" : "refinement_prey_inspection_reachable_samples");
+        } else {
+            replacement = new GridPoint(anchor.i + rng.nextInt(radius * 2 + 1) - radius,
+                                        anchor.j + rng.nextInt(radius * 2 + 1) - radius);
+        }
+        if (replacement.i < 0 || replacement.i >= ctx.ny || replacement.j < 0 || replacement.j >= ctx.nx
+                || ctx.blocked(replacement.i, replacement.j)) return null;
+        List<GridPoint> path = new ArrayList<>(parent);
+        path.set(idx, replacement);
+        for (int k = idx - 1; k <= idx; k++) {
+            GridPoint a = path.get(k), b = path.get(k + 1);
+            if (Math.max(Math.abs(a.i - b.i), Math.abs(a.j - b.j)) > maxJump) return null;
+        }
+        path = postProcessPath(path, ctx);
+        return path == null || path.size() < 2 ? null : path;
+    }
+
     private boolean preyInspection(FsaContext ctx, ObjectiveEvaluator evaluator, EliteArchive elite) {
         if (bestPath == null || bestPath.size() < 4) return false;
         Random rng = auxRng();
-        int inspectRadius = Math.max(3, (int)(visualRange * 1.5));
         int numSamples = 10;
 
         for (int s = 0; s < numSamples; s++) {
             if(reachableEscape&&searchWorkLedger!=null&&searchWorkLedger.shouldStopSearch())break;
             ctx.recordOperatorEvent("prey_inspection_waypoint_trials");
-            // 随机选一个航点
-            int idx = 1 + rng.nextInt(bestPath.size() - 2);
-            GridPoint anchor = bestPath.get(idx);
-
-            // 在锚点附近采样
-            int ni,nj;
-            if(reachableEscape){
-                List<GridPoint> choices=jointReplacementCandidates(bestPath,idx,inspectRadius,Math.max(2,(int)Math.ceil(visualRange)),ctx);
-                if(choices.isEmpty())continue;
-                GridPoint p=choices.get(rng.nextInt(choices.size()));ni=p.i;nj=p.j;
-                ctx.recordOperatorEvent("refinement_prey_inspection_reachable_samples");
-            }else{
-                ni=anchor.i+rng.nextInt(inspectRadius*2+1)-inspectRadius;
-                nj=anchor.j+rng.nextInt(inspectRadius*2+1)-inspectRadius;
-            }
-            if (ni < 0 || ni >= ctx.ny || nj < 0 || nj >= ctx.nx || ctx.blocked(ni, nj)) continue;
-
-            // 构成新路径：前缀 + 采样点 + 后缀
-            List<GridPoint> newPath = new ArrayList<>();
-            for (int k = 0; k < idx; k++) newPath.add(bestPath.get(k));
-            newPath.add(new GridPoint(ni, nj));
-            for (int k = idx + 1; k < bestPath.size(); k++) newPath.add(bestPath.get(k));
-
-            // 边长检查
-            int maxJumpCells = Math.max(2, (int) Math.ceil(visualRange));
-            boolean valid = true;
-            for (int k = Math.max(0, idx - 1); k < Math.min(newPath.size() - 1, idx + 1); k++) {
-                int span = Math.max(
-                        Math.abs(newPath.get(k).i - newPath.get(k + 1).i),
-                        Math.abs(newPath.get(k).j - newPath.get(k + 1).j));
-                if (span > maxJumpCells) { valid = false; break; }
-            }
-            if (!valid) continue;
-
-            newPath = postProcessPath(newPath, ctx);
-            if (newPath == null || newPath.size() < 2) continue;
+            List<GridPoint> newPath = sampleInspectionPath(bestPath, rng, ctx, false);
+            if (newPath == null) continue;
 
             ctx.recordOperatorEvent("prey_inspection_route_probes");
-            double newCost = scoreCandidateRoute(ctx, evaluator, newPath);
+            double newCost = priceRoute(ctx, evaluator, newPath);
             if (Double.isFinite(newCost) && newCost < bestCost * 0.999
                     && (searchWorkLedger==null || searchWorkLedger.timingAllowed())) {
                 bestCost = newCost;
