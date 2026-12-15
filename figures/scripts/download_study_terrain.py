@@ -24,7 +24,7 @@ import requests
 from scipy.io import netcdf_file
 
 SCRIPTS = Path(__file__).resolve().parent
-DEFAULT_INPUT = SCRIPTS.parents[2] / "experiment_inputs"
+DEFAULT_INPUT = SCRIPTS.parents[1] / "experiment_inputs"
 CACHE = SCRIPTS / "terrain_cache"
 DATASET = "https://oceanwatch.pifsc.noaa.gov/erddap/griddap/ETOPO_2022_v1_15s"
 DOI = "https://doi.org/10.25921/fd45-gt74"
@@ -51,9 +51,11 @@ def write_json(path, value):
     os.replace(temp, path)
 
 
-def study_bounds(experiment):
+def study_bounds(experiment=None):
+    registry = (SCRIPTS.parents[1] / "config" / "registry.json" if experiment is None
+                else experiment / "inputs" / "registry.json")
     result = {}
-    for case in read_json(experiment / "inputs" / "registry.json")["cases"]:
+    for case in read_json(registry)["cases"]:
         south, north, west, east = case["area"]
         box = (west, east, south, north)
         if result.setdefault(case["route_id"], box) != box:
@@ -190,7 +192,7 @@ def native_track(cache, route, cells):
     elevation = np.empty(len(cells), dtype=np.float32)
     requests_log = []
     with requests.Session() as session:
-        session.headers["User-Agent"] = "AOR-Study-Corridor-Figure/1.0"
+        session.headers["User-Agent"] = "ST-DFSO-Study-Corridor-Figure/1.0"
         groups = cells[:, 0] // 960
         for g in np.unique(groups):
             idx = np.flatnonzero(groups == g)
@@ -255,20 +257,23 @@ def native_track(cache, route, cells):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--experiment", type=Path, default=DEFAULT_INPUT)
+    parser.add_argument("--experiment", type=Path, help="Archive root with inputs/registry.json (default: released registry)")
+    parser.add_argument("--fig7", action="store_true", help="Only the R03 and R05 coastline tiles for Figure 7")
     parser.add_argument("--cache", type=Path, default=CACHE)
     args = parser.parse_args()
     cache = args.cache.resolve()
-    for protected in (args.experiment.resolve(), DEFAULT_INPUT.resolve()):
+    inputs = [DEFAULT_INPUT] if args.experiment is None else [DEFAULT_INPUT, args.experiment]
+    for protected in (p.resolve() for p in inputs):
         if protected == cache or protected in cache.parents:
             raise ValueError("The terrain cache must be outside the read-only experiment")
     args.cache.mkdir(parents=True, exist_ok=True)
     bounds = study_bounds(args.experiment)
     with requests.Session() as session:
-        session.headers["User-Agent"] = "AOR-Study-Corridor-Figure/1.0"
-        for route in ROUTES:
+        session.headers["User-Agent"] = "ST-DFSO-Study-Corridor-Figure/1.0"
+        for route in (("R03", "R05") if args.fig7 else ROUTES):
             fetch(route, bounds[route], 4, args.cache, session)
-        fetch("global", WORLD, 80, args.cache, session)
+        if not args.fig7:
+            fetch("global", WORLD, 80, args.cache, session)
 
 
 if __name__ == "__main__":

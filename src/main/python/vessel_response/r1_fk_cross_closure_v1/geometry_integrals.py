@@ -53,7 +53,7 @@ def roll_wave_coeff(z,w,mu):
 
 def main():
     start=time.perf_counter();files=[h.P/'model.py',h.P/'hydro.py',h.P/'auxiliary_parameter_seal.json',
-        O/'oe_moment_calibration_v1/parameter_seal.json',O/'r1_global_appendage_closure_v1/global_operator.py']
+        O/'roll_moment_calibration_v1/parameter_seal.json',O/'r1_global_appendage_closure_v1/global_operator.py']
     files +=[O/f'dtmb_passive_wave_prediction_v1/mesh_s{s}.npz' for s in [4,2]]
     backup=[]
     if (P/'backup_manifest.json').exists():

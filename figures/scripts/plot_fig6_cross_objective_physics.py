@@ -1,4 +1,4 @@
-"""Fig. 6: Cross-objective trade-offs and natural physical-unit differences at 60 CPU s.
+"""Optional response comparison: Cross-objective trade-offs and natural physical-unit differences at 60 CPU s.
 
 Reads paired_differences.csv produced by analysis/export_routes.py --replay --final.
 Panel (a): 5x6 cross-objective paired percentage difference (ST-DFSO vs window ILS) across VT, EC, MMC, CEV, CC, Distance.
@@ -13,7 +13,7 @@ from statistics import mean
 import matplotlib.pyplot as plt
 import numpy as np
 
-from common_style import GOAL_LABELS, GOALS, apply_aor_style, save_figure
+from common_style import GOAL_LABELS, GOALS, apply_plot_style, save_figure
 
 CROSS_METRICS = [
     ("VT", "difference_time_h", "time_h", r"$\mathit{VT}$"),
@@ -74,7 +74,7 @@ def load_cross_and_physical(paired_csv: Path, obs_csv: Path, cpu_s: int = 60, re
 
 
 def plot_fig6(paired_csv: Path, obs_csv: Path, out_dir: Path, cpu_s: int = 60, stem: str = "Figure_6_Cross_objective_physics"):
-    apply_aor_style()
+    apply_plot_style()
     mat, phys = load_cross_and_physical(paired_csv, obs_csv, cpu_s=cpu_s, reference="ILS")
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.3), gridspec_kw={"width_ratios": [1.22, 1.0], "wspace": 0.62})

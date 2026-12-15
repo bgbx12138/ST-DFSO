@@ -1,6 +1,6 @@
 {
   "date": "2026-10-16",
-  "scope": "OE R1 nominal structural diagnostic only",
+  "scope": "R1 nominal structural diagnostic only",
   "input_hashes": {
     "src/main/python/vessel_response/dtmb_lateral_provider_v1/run_minimal.py": "502bdc5c0af63ce9052bfad24a2c1d8688be1155a4a364081e097b78c61f07b1",
     "src/main/python/vessel_response/dtmb_lateral_provider_v1/extract_geometry.py": "28cab6e79811e849c98e5cecb69f4734c4756889a0c84b5cbff28aeaa3fdb63b",

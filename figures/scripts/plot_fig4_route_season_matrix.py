@@ -1,11 +1,11 @@
-"""Fig. 4: Route x seasonal-window paired MMC improvement over window ILS at 60 s and 120 s."""
+"""Optional route overview: Route x seasonal-window paired MMC improvement over window ILS at 60 s and 120 s."""
 import argparse
 import csv
 from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from common_style import PERIOD_LABELS, PERIODS, ROUTES, apply_aor_style, save_figure
+from common_style import PERIOD_LABELS, PERIODS, ROUTES, apply_plot_style, save_figure
 
 WINDOWS = [(p, w) for p in PERIODS for w in ("A", "B", "C")]
 
@@ -22,7 +22,7 @@ def load_route_events(csv_path: Path, goal="MMC", ref="ILS"):
 
 
 def plot_fig4(route_event_csv: Path, out_dir: Path, stem: str = "Figure_4_Route_season_matrix"):
-    apply_aor_style()
+    apply_plot_style()
     grid = load_route_events(route_event_csv, goal="MMC", ref="ILS")
 
     mats = {}

@@ -1,4 +1,4 @@
-"""Fig. 7: Two-group ablation effects (Plan A+, 648 runs) at 60 and 120 CPU s.
+"""Optional ablation comparison: Two-group ablation effects (Plan A+, 648 runs) at 60 and 120 CPU s.
 
 Expected CSV columns: variant, goal, cpu_s, mean_paired_pct, ci95_low, ci95_high
 Positive values indicate that the complete ST-DFSO outperforms the ablated variant.
@@ -10,7 +10,7 @@ import matplotlib.gridspec as gridspec
 import matplotlib.pyplot as plt
 import numpy as np
 
-from common_style import GOAL_LABELS, GOALS, apply_aor_style, save_figure
+from common_style import GOAL_LABELS, GOALS, apply_plot_style, save_figure
 
 EARLY_VARIANTS_ALL = ("no_wave_init", "no_early_insp")
 EARLY_VARIANTS_HYDRO = ("no_wave_init", "no_early_insp", "no_early_both")
@@ -76,7 +76,7 @@ def _draw_bars(ax, variants, goal, data, show_legend=False):
 
 
 def plot_fig7(ablation_csv: Path, out_dir: Path, stem: str = "Figure_7_Ablation"):
-    apply_aor_style()
+    apply_plot_style()
     data = load_ablation(ablation_csv)
 
     fig = plt.figure(figsize=(12.6, 6.2))

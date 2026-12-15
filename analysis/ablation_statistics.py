@@ -12,7 +12,7 @@ from statistics import mean, median
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "AOR/Data"
+DATA = ROOT / "data"
 CUT = 1e-8
 N_BOOT = 10000
 BOOT_SEED = 330711

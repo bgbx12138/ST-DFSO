@@ -61,7 +61,7 @@
   },
   {
     "file": "src/main/python/vessel_response/auxiliary_input_control_closure_v1/check_control_ports.py",
-    "sha256": "458ac6dee9c96321b143573fc0b4128f6c1f047467f5b845320877abf39e10d9"
+    "sha256": "194ddbf22f4901b31e5cd7009b32457930488cf261e1d4fc871ab4f52ddbaa33"
   },
   {
     "file": "src/main/python/vessel_response/control_coupling_repair_v1/controller_port_check.json",
@@ -69,7 +69,7 @@
   },
   {
     "file": "src/main/python/vessel_response/dtmb_lateral_provider_v1/provider_contract.json",
-    "sha256": "29ae87c4fc5f85be265e4aba94163968a2da53c5ed52da22a3e2cb8cc8f2dc99"
+    "sha256": "af80ec0caa2af0204c28b8db5b3d9c293a992b0ff8b6b79ee2d7a51432300c61"
   },
   {
     "file": "src/main/python/vessel_response/final_joint_calibration_v1/parameter_seal.json",
@@ -80,11 +80,11 @@
     "sha256": "59235bee39fc5bc72e52e03b27dfdbbfec9ecec0f651fbde8b15b96c688a36dc"
   },
   {
-    "file": "src/main/python/vessel_response/oe_decision_impact_v1/response_model.py",
-    "sha256": "9126d97b2afdac9d7b2f4f0ba6854e698bbc1be72f1bc5e754a45fca8dad8037"
+    "file": "src/main/python/vessel_response/roll_response_v1/response_model.py",
+    "sha256": "80a1ad8db196efa532c30a7480caa1f0b9eee70c1f7de3efbf3781f371368c6f"
   },
   {
-    "file": "src/main/python/vessel_response/oe_moment_calibration_v1/parameter_seal.json",
+    "file": "src/main/python/vessel_response/roll_moment_calibration_v1/parameter_seal.json",
     "sha256": "b62449fcbf51d4366e6d56381cc596d74cc1a46fd720888e276531b1a969dfac"
   },
   {
@@ -93,7 +93,7 @@
   },
   {
     "file": "src/main/python/vessel_response/r1_completion_results_audit_v1/window_consistent_response.py",
-    "sha256": "ed6cedf2f1c27a436abe52c8ff153985f2900a4031891d53d495f80f8d39ec80"
+    "sha256": "930e9f70422111508d4675b80739579c7a64be7f729c735140fd9c6e19a2d795"
   },
   {
     "file": "src/main/python/vessel_response/r1_completion_v1/fast_bridge.py",
@@ -1141,11 +1141,11 @@
   },
   {
     "file": "src/main/python/vessel_response/r1_completion_v1/model.py",
-    "sha256": "d5381d2cd149972888fce96a58bf463e222967ca608231a981ce0f6b80bd83df"
+    "sha256": "b6216d060b0ab688c61534767543ab4c91de46614d12418671c427ba9c28ab7f"
   },
   {
     "file": "src/main/python/vessel_response/r1_completion_v1/protocol.json",
-    "sha256": "cb70d967f3c365a83e9f843ec633390d1965ee5ceb3bff186f6d09ae098b6329"
+    "sha256": "4acb13ff81328593f4f3c98199022388501fbfe3af25f3254e8f79658d9358d1"
   },
   {
     "file": "src/main/python/vessel_response/r1_constant_rpm_closure_v1/propulsion.py",
@@ -1181,7 +1181,7 @@
   },
   {
     "file": "src/main/python/vessel_response/r1_fk_cross_closure_v1/geometry_integrals.py",
-    "sha256": "3bd2f12b3eb38599754f4f66b285fa0b746e1dbd98b84aef1d13ac6af899f6b4"
+    "sha256": "e32e68750193496f9bd0dd4ac57b72934b3faddc17d9a563e4ad9eec2a7e68f3"
   },
   {
     "file": "src/main/python/vessel_response/r1_fk_cross_closure_v1/nonlinear_hull_protocol.json",
@@ -1205,7 +1205,7 @@
   },
   {
     "file": "src/main/python/vessel_response/r1_port_closure_v2/check_closure.py",
-    "sha256": "c7b4c708ad8b627d2f021bba522cfed4842f2ad70312c0e2d28a74619f8e30e9"
+    "sha256": "d373b7f68deef068268833d8699905c79a5c056c631c41ceac6924a3786fe74b"
   },
   {
     "file": "src/main/python/vessel_response/r1_segment56_root_cause_v1/repair/low_frequency_operator.py",

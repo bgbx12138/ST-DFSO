@@ -25,7 +25,7 @@ from matplotlib.ticker import MaxNLocator
 import numpy as np
 from scipy.io import netcdf_file
 
-from common_style import ARM_STYLE, apply_aor_style, save_figure
+from common_style import ARM_STYLE, apply_plot_style, save_figure
 
 SCRIPTS = Path(__file__).resolve().parent
 CACHE = SCRIPTS / "terrain_cache"
@@ -83,7 +83,7 @@ def _step_series(cum_nm, vals):
 
 
 def plot_fig7(case_bundle_json: Path, out_dir: Path, stem: str = "Figure_7_Dual_case_physics"):
-    apply_aor_style()
+    apply_plot_style()
     bundle = json.loads(case_bundle_json.read_text(encoding="utf-8"))
     cases = bundle["cases"]
     assert len(cases) == 2

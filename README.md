@@ -1,8 +1,28 @@
 # ST-DFSO — multi-day ship routing
 
-ST-DFSO improves an initial route under time-varying waves, wind and currents. The release reproduces the AOR study design for six offshore corridors (R01–R06), twelve departure windows, five objectives and five matched seeds. The four algorithms generated 7,200 formal runs. A further 648 runs use the registered ablation variants and are paired with 120 of the full ST-DFSO runs.
+ST-DFSO improves an initial route under time-varying waves, wind and currents. The study covers six offshore corridors (R01–R06), twelve departure windows, five objectives and five matched seeds. The four algorithms generated 7,200 formal runs. A further 648 runs use the registered ablation variants and are paired with 120 of the full ST-DFSO runs.
 
 The five objectives are voyage time (VT), energy consumption (EC), mean ship motion cost per unit distance (MMC), cumulative exposure (CEV) and composite cost (CC). EC measures work against water resistance. The shared 5415M response component gives modelled motion statistics for the route objectives.
+
+## Check the results without running the search
+
+[中文说明](README_中文.md) · [Data guide](data/README.md) · [Verification](RELEASE_CHECK.md)
+
+| File | Contents |
+| --- | --- |
+| [S1](data/Supplementary_Data_S1.csv) | 10,800 paired voyage results at 60 and 120 CPU s |
+| [S2](data/Supplementary_Data_S2.csv.gz) | 28,800 observations across four budgets and 72 input routes. The scripts read the compressed CSV directly. |
+| [S3](data/Supplementary_Data_S3.csv) | 2,592 comparisons from 648 ablation runs at four budgets |
+
+Run these commands from a fresh checkout. The first uses only the Python standard library. The figure command works offline once the packages are installed. Neither step requires Java or a weather download.
+
+~~~powershell
+python tools/check_release.py
+python -m pip install numpy==2.0.2 scipy==1.13.1 matplotlib==3.9.4
+python figures/scripts/plot_results.py --out-dir work/figures
+~~~
+
+Use `python tools/check_release.py --allow-local-build` after creating local work or build directories. The [data guide](data/README.md) explains keys, units, missing records and how to extract the original S2 CSV.
 
 ## Build and verify
 
@@ -29,7 +49,7 @@ try {
 }
 ~~~
 
-After Maven succeeds, continue with the overlay build and release check.
+After Maven succeeds, continue with the overlay build and release check. The response package has its own [manifest and revision](config/response_package.json). Use a new work directory for each release to keep caches and receipts separate.
 
 ## Prepare the inputs
 
@@ -79,22 +99,25 @@ Rerunning a command reuses verified receipts. A partial run directory requires r
 The published compact pair tables retain the values used by the formal and ablation statistical procedures. The first command rebuilds the formal comparisons, case means and sensitivity tables. The second rebuilds the ablation summary.
 
 ~~~powershell
-python analysis/formal_statistics.py AOR/Data/formal_paired_inputs.csv.gz work/statistics/formal
+python analysis/formal_statistics.py data/formal_paired_inputs.csv.gz work/statistics/formal
 python analysis/ablation_statistics.py --out-dir work/statistics/ablation
 ~~~
 
 For fresh runs, use analysis/formal_pairs_from_runs.py to export the formal paired input first. Pass --work-dir work/paper to analysis/ablation_statistics.py to recalculate the paired records and switch counts from completed runs.
 
-- AOR/Data/Supplementary_Data_S1.csv contains the paired physical results at 60 and 120 CPU s.
-- AOR/Data/comparison_summary.csv and AOR/Data/ablation_summary.csv contain the registered comparison summaries.
-- AOR/Figures/scripts contains the manuscript plotting code and the native two-case response data. The study-area and cross-objective scripts take the required archive inputs via their CLI arguments.
+## Recreate the figures
 
-Install the plotting dependencies with `python -m pip install -r requirements-tools.txt`. The final Fig. 7 uses the native two-case response bundle. Fig. 9 uses the full ablation summary. Both scripts write PNG and PDF files. Fig. 7 uses the bundled obstacle mask when the optional ETOPO cache is unavailable.
+The quick command above writes PNG and PDF versions of Figures 4, 5, 7, 8, 9, S1, S2 and the graphical abstract. To select an output, use `--figure 4`, `5`, `7`, `8`, `9` or `summary`. Figure 5 includes Figure S1. Figure 8 includes Figure S2. The dashed outlines in Figure 5 mark strict changes of sign, treating absolute differences up to 10⁻⁸ percentage points as ties.
 
 ~~~powershell
-python AOR/Figures/scripts/plot_fig3_budget_curves.py AOR/Data/comparison_summary.csv --out-dir work/figures
-python AOR/Figures/scripts/plot_fig7_dual_case.py --bundle AOR/Figures/scripts/fig7_dual_case_bundle.json --out-dir work/figures --stem Figure_7_Dual_case_physics
-python AOR/Figures/scripts/plot_fig9_ablation_forest.py AOR/Data/ablation_summary.csv --out-dir work/figures --stem Figure_9_Ablation_forest
+python figures/scripts/plot_results.py --figure 5 --out-dir work/figures
+python figures/scripts/plot_results.py --figure 8 --out-dir work/figures
+python figures/scripts/plot_fig7_dual_case.py --bundle figures/scripts/fig7_dual_case_bundle.json --out-dir work/figures --stem Figure_7
+python figures/scripts/plot_fig9_ablation_forest.py data/ablation_summary.csv --out-dir work/figures --stem Figure_9
 ~~~
+
+Figure 7 reads six fixed-route profiles. By default the bundled obstacle masks provide the coastline. To use the finer display coastline, install `requests==2.32.5`, then run `python figures/scripts/download_study_terrain.py --fig7` before plotting. This optional step requests two NOAA ETOPO 2022 tiles. It changes only the map background.
+
+The study-area map, representative tracks and full corridor plates (Figures 3, 6 and S3–S8) require separate geographical inputs and archived track geometry. The scripts in [figures/scripts](figures/scripts/) include the corresponding archive workflows. Figures 1 and 2 are method diagrams. Use `plot_results.py` for the numbered result figures. Other layouts and synthetic demonstrations are separate plotting examples.
 
 The original project code and outputs are available for non-commercial academic research under the accompanying licence. Upstream data and dependencies retain their own terms. [Licence](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Ablation design](docs/ABLATION.md)

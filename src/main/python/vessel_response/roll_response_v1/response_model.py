@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Fixed OE-moment candidate on registered wave inputs. No parameter fitting."""
+"""Fixed roll-moment response on registered wave inputs. No parameter fitting."""
 from pathlib import Path
 import os,ast,json,math
 for k in ['OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS']:os.environ[k]='1'
 import numpy as np
 P=Path(__file__).resolve().parent;O=P.parent;DURATION=8192.;DISCARD=512.
 read=lambda q:json.loads(Path(q).read_text(encoding='utf-8'))
-PAR=read(O/'oe_moment_calibration_v1/parameter_seal.json')
+PAR=read(O/'roll_moment_calibration_v1/parameter_seal.json')
 LEGACY=read(O/'final_joint_calibration_v1/parameter_seal.json')
 A=read(O/'active_aggregate_fit_v1/parameter_seal.json')['active_anchor'];A['alpha']=PAR['B_wave_Nms_rad']
 source=O/'small_response_unified_admission_v1/run_unified.py';tree=ast.parse(source.read_text(encoding='utf-8'))
@@ -22,7 +22,7 @@ nu45=W+9.279*math.cos(math.pi/4)*W*W/9.81
 G45=np.interp(nu45,grid,g45.real)+1j*np.interp(nu45,grid,g45.imag)
 assert min(nu45[MASK])>=grid[0] and max(nu45[MASK])<=grid[-1]
 SEEDS=list(range(20261018,20261026))
-VERSION='OE_R1_two_parameter_wave_moment_v1_20261019'
+VERSION='R1_two_parameter_wave_moment_v1_20261019'
 def angle_weights(mu):
  if not np.isfinite(mu) or not 0<=mu<=180:raise ValueError('relative incoming wave angle outside[0,180]')
  nodes=np.array([0.,45.,90.,180.]);v=np.zeros(4)

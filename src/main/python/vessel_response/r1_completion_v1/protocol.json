@@ -1,6 +1,6 @@
 {
   "date": "2026-10-19",
-  "scope": "OE response-energy calibration first completed version; retain own roll and avoid a new hydrodynamic solver project",
+  "scope": "Initial response and energy calibration with the fitted roll model",
   "references": [
     "10.1016/j.oceaneng.2020.107664",
     "10.1016/j.oceaneng.2024.117821",
@@ -10,8 +10,8 @@
     "src/main/python/vessel_response/r1_completion_v1/hydro.py": "c3775ae76ce8de8b3727035fedda5e3c11d8756ff519b52b3b5f8c02f7caf263",
     "src/main/python/vessel_response/r1_completion_v1/prepare.py": "55ef7bd4c5be1dfaea3683bd5eaeee5fc37adf910634f6c9114c8349b60e0d17",
     "src/main/python/vessel_response/r1_completion_v1/trim.py": "ae1f3a713859bcff3f26e0d4208ec837c801f40613a27ecf0bc053f4b7cdbfa7",
-    "src/main/python/vessel_response/oe_moment_calibration_v1/parameter_seal.json": "b62449fcbf51d4366e6d56381cc596d74cc1a46fd720888e276531b1a969dfac",
-    "src/main/python/vessel_response/oe_decision_impact_v1/response_model.py": "9126d97b2afdac9d7b2f4f0ba6854e698bbc1be72f1bc5e754a45fca8dad8037",
+    "src/main/python/vessel_response/roll_moment_calibration_v1/parameter_seal.json": "b62449fcbf51d4366e6d56381cc596d74cc1a46fd720888e276531b1a969dfac",
+    "src/main/python/vessel_response/roll_response_v1/response_model.py": "80a1ad8db196efa532c30a7480caa1f0b9eee70c1f7de3efbf3781f371368c6f",
     "src/main/python/vessel_response/wave_input_evidence_v1/input_weights.npz": "b61e4d5cbc647c41a2920a166d0b439dce3044c928b6197d6a5fcd3c60a9d637",
     "src/main/python/vessel_response/wave_input_evidence_v1/wave_only_inputs.json": "1b0a99f1b438644744b3655d2bdfcc4cc47b5c82a841837a8bd54013dfb85b1b",
     "src/main/python/vessel_response/dtmb_lateral_provider_v1/provider_contract.json": "1868b8643ba546018b97d17046e978274fd29d3ba133496ea3f1d6fac974d89c",

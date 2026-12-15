@@ -54,14 +54,14 @@ def source(case,params):
  return dict(case=case,rows=rows,mean_power_prediction=mean,surge_forcing_low_frequency=wave_leakage,condition=cond,
   numerical_correction_only=True,no_refit=True,auxiliary_physical_validation_passed=False)
 def run():
- start=time.perf_counter();old=h.sha(P/'auxiliary_parameter_seal.json');rh=h.sha(P.parent/'oe_moment_calibration_v1/parameter_seal.json');seal=h.read(P/'auxiliary_parameter_seal.json')
+ start=time.perf_counter();old=h.sha(P/'auxiliary_parameter_seal.json');rh=h.sha(P.parent/'roll_moment_calibration_v1/parameter_seal.json');seal=h.read(P/'auxiliary_parameter_seal.json')
  known=short_known_input();assert known['full_record_then_cut_max_error']<1e-9
  save('known_input_window_check.json',known);cases={str(c):source(c,np.array(seal['log_parameters'])) for c in [0,45,90,180]}
  obs=h.read(P/'auxiliary_observations.json')['targets'];scores=[]
  for c,v in cases.items():
   for key in ['surge_SD_m_s','sway_SD_m_s','yaw_SD_deg']:
    y=obs[c][key];f=v['mean_power_prediction'][key];scores.append(dict(case=int(c),field=key,observed=y,predicted=f,error_percent=100*(f/y-1)))
- assert h.sha(P/'auxiliary_parameter_seal.json')==old and h.sha(P.parent/'oe_moment_calibration_v1/parameter_seal.json')==rh
+ assert h.sha(P/'auxiliary_parameter_seal.json')==old and h.sha(P.parent/'roll_moment_calibration_v1/parameter_seal.json')==rh
  save('window_corrected_source_check.json',dict(cases=cases,scores=scores,auxiliary_seal_sha256_unchanged=old,roll_seal_sha256_unchanged=rh,
   physical_validation_passed=False,old_covariance_or_route_results_not_overwritten=True,wall_seconds=time.perf_counter()-start,
   remaining='Correction does not add missing nonlinear/control excitation or repair source control mismatch; no automatic new fit or full route rerun.'))

@@ -35,7 +35,7 @@ def explicit_operator(profile,U,nu,B,controller):
 
 def main():
     start=time.perf_counter();seal=h.read(m.P/'auxiliary_parameter_seal.json');params=np.asarray(seal['log_parameters'])
-    before={str(q):h.sha(q) for q in [m.P/'auxiliary_parameter_seal.json',O/'oe_moment_calibration_v1/parameter_seal.json']}
+    before={str(q):h.sha(q) for q in [m.P/'auxiliary_parameter_seal.json',O/'roll_moment_calibration_v1/parameter_seal.json']}
     checks=[]
     for case in [0,45,90,180]:
         profile='s'+str(case);U=m.C['profiles'][profile];nu=np.array([.02,.1,.4,.8,1.6])

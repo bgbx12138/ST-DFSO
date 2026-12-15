@@ -1,7 +1,18 @@
-"""Unified AOR publication style: colorblind-safe and black-and-white print readable."""
+"""Unified plotting style: colorblind-safe and black-and-white print readable."""
+import gzip
 from pathlib import Path
 import matplotlib as mpl
 import matplotlib.pyplot as plt
+
+DATA = Path(__file__).resolve().parents[2] / "data"
+S2 = DATA / "Supplementary_Data_S2.csv.gz"
+
+
+def open_csv(path):
+    """Read either a deposited CSV or its lossless compressed copy."""
+    opener = gzip.open if path.suffix == ".gz" else open
+    return opener(path, "rt", encoding="utf-8-sig", newline="")
+
 
 GOALS = ("VT", "EC", "MMC", "CEV", "CC")
 GOAL_LABELS = {
@@ -37,7 +48,7 @@ CONTROL_STYLE = {
 }
 
 
-def apply_aor_style():
+def apply_plot_style():
     mpl.rcParams.update({
         "font.family": "serif",
         "font.serif": ["Times New Roman", "DejaVu Serif"],

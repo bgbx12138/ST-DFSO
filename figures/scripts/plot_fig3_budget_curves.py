@@ -1,11 +1,11 @@
-"""Fig. 3: Paired percentage improvement of ST-DFSO over ACO, IAFSA and window ILS across 10-120 CPU s."""
+"""CPU budget curves (Figure 4): Paired percentage improvement of ST-DFSO over ACO, IAFSA and window ILS across 10-120 CPU s."""
 import argparse
 import csv
 from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from common_style import CAPS, CONTROL_STYLE, GOAL_LABELS, GOALS, apply_aor_style, save_figure
+from common_style import CAPS, CONTROL_STYLE, GOAL_LABELS, GOALS, apply_plot_style, save_figure
 
 
 def load_summary(csv_path: Path):
@@ -23,7 +23,7 @@ def load_summary(csv_path: Path):
 
 
 def plot_fig3(summary_csv: Path, out_dir: Path, stem: str = "Figure_3_Budget_performance"):
-    apply_aor_style()
+    apply_plot_style()
     data = load_summary(summary_csv)
 
     fig, axes = plt.subplots(1, 5, figsize=(13.2, 3.0), sharex=True)

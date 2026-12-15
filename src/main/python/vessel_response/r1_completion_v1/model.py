@@ -10,7 +10,7 @@ import numpy as np
 import hydro as h
 import fast_bridge
 P=h.P;O=h.O;Q=[0,1,3]
-sys.path.insert(0,str(O/'oe_decision_impact_v1'));import response_model as roll
+sys.path.insert(0,str(O/'roll_response_v1'));import response_model as roll
 C=h.read(P/'protocol.json');FOILS=h.read(O/'dtmb_lateral_provider_v1/provider_contract.json')['foils']
 TAU=h.read(O/'control_coupling_repair_v1/controller_port_check.json')['tau_s']
 NU=np.array(C['radiation_grid_nu']);WW=np.array(C['frequency_grid_W']);M=8431800.;L=142.;IY=M*(.25*L)**2

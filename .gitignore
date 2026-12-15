@@ -6,9 +6,9 @@
 /outputs/
 /experiment_inputs/
 /runs/
-/AOR/Figures/Manuscript/
-/AOR/Figures/Supplementary/
-/AOR/Figures/scripts/terrain_cache/
+/figures/Manuscript/
+/figures/Supplementary/
+/figures/scripts/terrain_cache/
 /.graphflow/
 /.codex/
 /.idea/

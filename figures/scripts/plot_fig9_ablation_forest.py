@@ -18,7 +18,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 import numpy as np
 
-from common_style import apply_aor_style, save_figure
+from common_style import apply_plot_style, save_figure
 
 LABELS = {
     "no_wave_init": "−Initial trials",
@@ -86,7 +86,7 @@ def _draw_forest(ax, rows, data, xlim, xlabel, title):
 
 
 def plot_fig9(summary_csv: Path, out_dir: Path, stem: str = "Preview_Fig9_Ablation_forest"):
-    apply_aor_style()
+    apply_plot_style()
     data = load_summary(summary_csv)
 
     rows_a = [
@@ -137,7 +137,7 @@ def main():
         "ablation_summary_csv",
         type=Path,
         nargs="?",
-        default=Path(__file__).resolve().parents[2] / "Data" / "ablation_summary.csv",
+        default=Path(__file__).resolve().parents[2] / "data" / "ablation_summary.csv",
     )
     p.add_argument("--out-dir", type=Path, required=True)
     p.add_argument("--stem", default="Figure_9_Ablation_forest")

@@ -1,4 +1,4 @@
-"""Fig. 5: Dual-case physical breakdown (strong-advantage corridor vs near-tie/reversal corridor).
+"""Optional two-case layout: Dual-case physical breakdown (strong-advantage corridor vs near-tie/reversal corridor).
 
 Reads verified route geometries + obstacle masks + along-track physical profiles (JSON exported
 from report.json / offline replay audit) and plots:
@@ -11,7 +11,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from common_style import ARM_STYLE, apply_aor_style, save_figure
+from common_style import ARM_STYLE, apply_plot_style, save_figure
 
 
 def _plot_case_column(ax_map, ax_prof, case_data: dict, col_idx: int):
@@ -84,7 +84,7 @@ def _plot_case_column(ax_map, ax_prof, case_data: dict, col_idx: int):
 
 
 def plot_fig5(case_bundle_json: Path, out_dir: Path, stem: str = "Figure_5_Dual_case_physics"):
-    apply_aor_style()
+    apply_plot_style()
     bundle = json.loads(case_bundle_json.read_text(encoding="utf-8"))
     cases = bundle["cases"]
     assert len(cases) == 2, "Provide exactly 2 cases: [strong_advantage_case, near_tie_or_reversal_case]"

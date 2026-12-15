@@ -6,6 +6,7 @@ import csv
 import gzip
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 from collections import Counter
@@ -34,7 +35,7 @@ TEXT = {".txt", ".md", ".json", ".csv", ".xml", ".py", ".java", ".patch", ".sha2
 ARCHIVES = {".npz", ".gz"}
 SECRET_PATH = re.compile(
     r"(?i)(?:^|[^\w])[a-z]:[\\/]|/(?:Users|home|mnt/[a-z])/"
-    r"|\b(?:OE|APOR)-D-\d{2}-\d{4,}\b|台[灣湾]海峽|台[灣湾]海峡|Taiwan[S]trait|S1_S5_[t]aiwan"
+    r"|\b[A-Z]{2,12}-D-\d{2}-\d{4,}\b|台[灣湾]海峽|台[灣湾]海峡|Taiwan[S]trait|S1_S5_[t]aiwan"
     r"|Qingdao[T]oBusan|-----BEGIN (?:OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----"
     r"|\b(?:gh[pousr]_[a-zA-Z0-9]{20,}|github_pat_[a-zA-Z0-9_]{25,}|AKIA[A-Z0-9]{16})\b"
 )
@@ -67,6 +68,10 @@ def report(allow_local_build=False):
             raise ValueError("Malformed or repeated whitelist entry: " + name)
         expected[name] = checksum
     model = {x["file"]: x["sha256"] for x in read("config/model_files.json")}
+    package = read("config/response_package.json")
+    assert package["archived_response_revision"] == read("experiment_freeze.json")["response_revision"]
+    assert package["packaged_manifest_sha256"] == digest(ROOT / "config/model_files.json")
+    assert len(model) == 307
     current = {}
     for path in ROOT.rglob("*"):
         rel = path.relative_to(ROOT)
@@ -104,7 +109,10 @@ def report(allow_local_build=False):
                     raise ValueError("Unexpected binary asset payload: " + name)
         else:
             if ext == ".gz":
-                if name != "AOR/Data/formal_paired_inputs.csv.gz":
+                if name not in (
+                    "data/formal_paired_inputs.csv.gz",
+                    "data/Supplementary_Data_S2.csv.gz",
+                ):
                     raise ValueError("Unexpected compressed data: " + name)
                 with gzip.open(path, "rt", encoding="utf8") as handle:
                     source = handle.read()
@@ -121,6 +129,137 @@ def report(allow_local_build=False):
     if any(expected.get(name) != checksum for name, checksum in model.items()):
         raise ValueError("The ship-response asset list differs from the verified package.")
     return current
+
+
+def check_supplementary(formal, paired, cases):
+    """Match S1, S2 and S3 to the job tables and to the independent analysis inputs."""
+    names = {"CB": "ST-DFSO", "ILS": "window ILS", "ACO": "ACO", "IAFSA": "IAFSA"}
+    budgets = ("10", "30", "60", "120")
+    objectives = {"VT": "time_h", "EC": "energy_GJ", "MMC": "MMC", "CEV": "CEV", "CC": "CC"}
+    expected = {
+        (j["case_id"], j["seed"], j["goal"], names[j["arm"]], cap)
+        for j in formal
+        for cap in budgets
+    }
+    departures = {r["id"]: f"{r['date']}T{r['hour']:02d}:00:00Z" for r in cases}
+    rows = text_table("data/Supplementary_Data_S2.csv.gz")
+    assert len(rows) == 28872
+    inputs, observations = set(), {}
+    unavailable = Counter()
+    for row in rows:
+        case, seed, goal, arm, cap = (row[k] for k in ("case_id", "seed", "goal", "arm", "cpu_s"))
+        assert row["departure_utc"] == departures[case]
+        if arm == "Input":
+            assert not (seed or goal or cap or row["objective_cost"])
+            assert row["path_id"] == "P0" and case not in inputs
+            inputs.add(case)
+            continue
+        key = (case, seed, goal, arm, cap)
+        assert key in expected and key not in observations
+        observations[key] = row
+        if row["observation_status"] == "no_paid_observation":
+            assert not row["objective_cost"] and not row["path_id"]
+            unavailable[cap] += 1
+            continue
+        assert row["observation_status"] == "verified" and re.fullmatch(r"P\d+", row["path_id"])
+        assert 0 < float(row["cpu_upper_s"]) <= float(cap)
+        score = float(row[objectives[goal]]) * (1e9 if goal == "EC" else 1.0)
+        assert math.isclose(float(row["objective_cost"]), score, rel_tol=1e-12)
+        if arm == "ST-DFSO":
+            assert row["later_gain"] in ("0", "1")
+            assert (float(row["objective_cost"]) < float(row["best_opening_cost"])) == (
+                row["later_gain"] == "1"
+            )
+            assert 0 <= int(row["trials_scored"]) <= 8
+    assert inputs == departures.keys() and observations.keys() == expected
+    assert unavailable == {"10": 26}
+
+    # The analysis tables store percentage reductions relative to each comparator.
+    all_pairs = text_table("data/formal_paired_inputs.csv.gz")
+    assert len(all_pairs) == 21600
+    missing, seen = Counter(), set()
+    for row in all_pairs:
+        case = "_".join(row[k] for k in ("route_id", "period", "window"))
+        group = (case, row["seed"], row["goal"])
+        cap, ref = row["cpu_s"], names[row["reference"]]
+        key = (*group, ref, cap)
+        assert row["arm"] == "CB" and ref != "ST-DFSO" and key not in seen
+        seen.add(key)
+        cost = observations[(*group, "ST-DFSO", cap)]["objective_cost"]
+        baseline = observations[key]["objective_cost"]
+        pct = row["paired_objective_improvement_pct"]
+        if cost and baseline:
+            assert abs(100 * (1 - float(cost) / float(baseline)) - float(pct)) < 1e-9
+        else:
+            assert not pct
+            missing[cap] += 1
+    assert missing == {"10": 38}
+
+    # Values in S1 are rounded after computing each paired change from full precision.
+    metrics = [
+        ("L_nm", "distance_nm", 3),
+        ("VT_h", "time_h", 4),
+        ("EC_GJ", "energy_GJ", 3),
+        ("MMC", "MMC", 6),
+        ("CEV", "CEV", 3),
+        ("CC", "CC", 3),
+        ("yaw_SD_deg", "yaw_SD_deg", 4),
+        ("roll_SD_deg", "roll_SD_deg", 4),
+    ]
+    s1 = text_table("data/Supplementary_Data_S1.csv")
+    assert len(s1) == 10800
+    pending = {k for k in seen if k[-1] in ("60", "120")}
+    for row in s1:
+        group = (row["case_id"], row["seed"], row["goal"])
+        key = (*group, row["comparator"], row["cpu_s"])
+        pending.remove(key)
+        control = observations[key]
+        study = observations[(*group, "ST-DFSO", row["cpu_s"])]
+        for label, field, places in metrics:
+            x, y = float(study[field]), float(control[field])
+            tolerance = 0.5 * 10 ** (-places) + 1e-8
+            assert abs(x - float(row["ST_DFSO_" + label])) <= tolerance
+            assert abs(y - float(row["Comparator_" + label])) <= tolerance
+            if field not in ("yaw_SD_deg", "roll_SD_deg"):
+                delta = 100 * (1 - x / y)
+                if field == "distance_nm":
+                    assert abs(delta + float(row["delta_L_pct"])) <= 0.0005001
+                else:
+                    assert (
+                        abs(delta - float(row["gain_" + label.split("_")[0] + "_pct"])) <= 0.0005001
+                    )
+    assert not pending
+
+    # S3 is an eight-column projection of the ablation pairs, using the S2 full run.
+    fields = "case_id seed goal variant cpu_s full_cost ablation_cost complete_gain_pct".split()
+
+    def ablation_key(r):
+        return tuple(r[k] for k in fields[:5])
+
+    s3 = text_table("data/Supplementary_Data_S3.csv")
+    assert len(s3) == len(paired) and list(s3[0]) == fields
+    reference = {ablation_key(r): r for r in paired}
+    for row in s3:
+        other = reference.pop(ablation_key(row))
+        assert all(row[k] == other[k] for k in fields)
+        key = (row["case_id"], row["seed"], row["goal"], "ST-DFSO", row["cpu_s"])
+        assert row["full_cost"] == observations[key]["objective_cost"]
+        if row["full_cost"]:
+            ablated = float(row["ablation_cost"])
+            reduction = 100 * (ablated - float(row["full_cost"])) / ablated
+            assert abs(reduction - float(row["complete_gain_pct"])) < 1e-9
+        else:
+            assert row["cpu_s"] == "10" and not row["complete_gain_pct"]
+    assert not reference
+    return {
+        "S1_pairs": len(s1),
+        "S2_observations": len(observations),
+        "S2_inputs": len(inputs),
+        "S3_pairs": len(s3),
+        "formal_pairs_checked": len(seen),
+        "missing_10s_observations": unavailable["10"],
+        "missing_10s_pairs": missing["10"],
+    }
 
 
 def check_data():
@@ -141,17 +280,16 @@ def check_data():
             digest(ROOT / "config/initial_routes" / (spec["route_id"] + ".json"))
             == row["seed_sha256"]
         )
-    paired = text_table("AOR/Data/ablation_paired.csv")
+    paired = text_table("data/ablation_paired.csv")
     assert len(paired) == len({(r["job_id"], r["cpu_s"]) for r in paired}) == 2592
     caps = Counter(int(r["cpu_s"]) for r in paired if r["complete_gain_pct"] != "")
     assert dict(caps) == {10: 630, 30: 648, 60: 648, 120: 648}
-    assert len(text_table("AOR/Data/ablation_summary.csv")) == 108
-    audit = read("AOR/Data/switch_audit.json")
+    assert len(text_table("data/ablation_summary.csv")) == 108
+    audit = read("data/switch_audit.json")
     assert len(audit) == 27 and all(v["runs"] == 24 for v in audit.values())
-    assert len(text_table("AOR/Data/comparison_summary.csv")) == 60
-    assert len(text_table("AOR/Data/formal_paired_inputs.csv.gz")) == 21600
-    assert len(text_table("AOR/Data/Supplementary_Data_S1.csv")) == 10800
-    bundle = read("AOR/Figures/scripts/fig7_dual_case_bundle.json")
+    assert len(text_table("data/comparison_summary.csv")) == 60
+    supplementary = check_supplementary(formal, paired, registry["cases"])
+    bundle = read("figures/scripts/fig7_dual_case_bundle.json")
     samples = 0
     assert [c["case_id"] for c in bundle["cases"]] == ["R05_JUL25_B", "R03_DEC25_B"]
     for case in bundle["cases"]:
@@ -171,10 +309,13 @@ def check_data():
         "ablation_pairs_by_budget": caps,
         "stage_33_switch_groups": len(audit),
         "figure_profile_samples": samples,
+        "supplementary": supplementary,
     }
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError("Run without -O or PYTHONOPTIMIZE to enable all integrity checks.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--allow-local-build",

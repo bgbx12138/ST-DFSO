@@ -75,9 +75,9 @@ def components(case,params,controller):
 
 def main():
     start=time.perf_counter();files=[m.P/'model.py',m.P/'hydro.py',m.P/'auxiliary_parameter_seal.json',
-        O/'oe_moment_calibration_v1/parameter_seal.json',O/'r1_completion_results_audit_v1/window_consistent_response.py',
+        O/'roll_moment_calibration_v1/parameter_seal.json',O/'r1_completion_results_audit_v1/window_consistent_response.py',
         O/'auxiliary_input_control_closure_v1/check_control_ports.py',m.P/'protocol.json',m.P/'auxiliary_observations.json',
-        O/'kcs_oe_input_repair_v1/new_parameter_seal.json']
+        O/'kcs_input_repair_v1/new_parameter_seal.json']
     (P/'before').mkdir();manifest=[]
     for j,q in enumerate(files):
         t=P/'before'/f'{j:02}_{q.name}';shutil.copy2(q,t);assert sha(t)==sha(q);manifest.append(dict(path=str(q),backup=str(t),sha256=sha(q)))

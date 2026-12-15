@@ -79,6 +79,11 @@ def serial_workspace(work):
 
 def frozen_runtime():
     release = read(ROOT / "experiment_freeze.json")
+    package = read(CONFIG / "response_package.json")
+    if (package["archived_response_revision"] != release["response_revision"]
+            or digest(CONFIG / "model_files.json") != package["packaged_manifest_sha256"]):
+        raise ValueError("Response package does not match its registered model manifest.")
+    release["packaged_response_revision"] = package["packaged_response_revision"]
     entries = (TARGET / "overlays/cb", *base_entries())
     checks = release["formal_effective_classes_sha256"]
     verify(entries, checks)
@@ -153,7 +158,7 @@ def base_flags(spec, weather_root, bundle):
         "-Dnav.missingPolicy=ocean_idw_v1",
         "-Dnav220.screen=false",
         "-Dnav.r1.rpcTimeoutSeconds=330",
-        "-Dnav.r1.tableRevision=" + bundle["response_revision"],
+        "-Dnav.r1.tableRevision=" + bundle["packaged_response_revision"],
     ]
 
 
@@ -168,13 +173,15 @@ def prepare(work, input_root, spec, expected, runtime):
     java, _, common, freeze = runtime
     case = spec["id"]
     actual_revision = hashlib.sha256(encode(identity()).encode()).hexdigest()
-    if actual_revision != freeze["response_revision"]:
-        raise ValueError("Ship-response runtime differs from the frozen experiment.")
+    if actual_revision != freeze["packaged_response_revision"]:
+        raise ValueError("Ship-response runtime differs from the verified release.")
     weather_root, seed = checked_inputs(input_root, spec, expected)
     prepared = work / "prepared" / case
     marker = prepared / "prepared.json"
     if marker.is_file():
         saved = read(marker)
+        if saved.get("runtime_revision") != actual_revision:
+            raise ValueError("Use a new work directory for this response package.")
         if (
             saved["weather_sha256"] != expected["weather_sha256"]
             or digest(prepared / "pool.sqlite3") != saved["pool_sha256"]
@@ -240,6 +247,7 @@ def prepare(work, input_root, spec, expected, runtime):
         ensure_near(audit["native_five_goal_costs"][tag], wanted, tag)
     ensure_near(audit["distance_nm"], expected["initial_distance_nm"], "initial distance")
     saved = {
+        "runtime_revision": actual_revision,
         "case_id": case,
         "weather_sha256": expected["weather_sha256"],
         "seed_sha256": expected["seed_sha256"],
@@ -291,6 +299,8 @@ def run_job(work, inputs, spec, expected, design, job, smoke, runtime, protocols
     marker = out.with_suffix(".receipt.json")
     if marker.is_file():
         completed = read(marker)
+        if completed.get("runtime_revision") != freeze["packaged_response_revision"]:
+            raise ValueError("Use a new work directory for this response package.")
         assert completed["job_id"] == job["job_id"] and completed["smoke"] == smoke
         assert completed["sha_outcome"] == digest(out / "outcome.json")
         assert completed["sha_budget_routes"] == digest(out / "budget_routes.json")
@@ -378,7 +388,8 @@ def run_job(work, inputs, spec, expected, design, job, smoke, runtime, protocols
         "weather_manifest_sha256": pool["weather_sha256"],
         "departure_utc": expected["departure_utc"],
         "initial_response_pool": pool,
-        "runtime_revision": freeze["response_revision"],
+        "runtime_revision": freeze["packaged_response_revision"],
+        "archived_response_revision": freeze["response_revision"],
         "java_version": version,
         "command": command,
         "source_runtime_signature": signature,
@@ -420,6 +431,7 @@ def run_job(work, inputs, spec, expected, design, job, smoke, runtime, protocols
     budget = validate_budget_points(out, result, seed)
     write(out / "budget_routes.json", budget)
     receipt = {
+        "runtime_revision": freeze["packaged_response_revision"],
         "job_id": job["job_id"],
         "state": "completed",
         "smoke": smoke,
@@ -446,8 +458,9 @@ def main():
         parser.error("The measured experiment requires Windows and Python assertions enabled.")
     if opts.smoke and opts.all:
         parser.error("Use a single registered job for a reduced smoke run.")
-    work = opts.work_dir.resolve()
-    inputs = source_root(opts.inputs.resolve())
+    # Python 3.9 on Windows can leave a missing relative path unresolved.
+    work = opts.work_dir.absolute().resolve()
+    inputs = source_root(opts.inputs.absolute().resolve())
     if work == inputs or inputs in work.parents:
         parser.error("Use a separate writable directory for all runtime outputs.")
     sys.path.insert(0, str(ROOT / "src/main/python"))

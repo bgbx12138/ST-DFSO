@@ -30,11 +30,11 @@ def main():
         parser.error(
             "Use --raw for read-only source files, or --download for a writable acquisition directory."
         )
-    inputs = args.inputs.resolve()
+    inputs = args.inputs.absolute().resolve()
     if (inputs / "registry.json").is_file():
         parser.error("Use a separate destination from the registered input archive.")
     os.environ["STDFSO_INPUT_ROOT"] = str(inputs)
-    os.environ["STDFSO_RAW_ROOT"] = str(args.raw.resolve() if args.raw else inputs / "source")
+    os.environ["STDFSO_RAW_ROOT"] = str(args.raw.absolute().resolve() if args.raw else inputs / "source")
     from fetch_formal import CASES, cmems, get_wind, raw_path, resource_lock
     from prepare_case import prepare
 
