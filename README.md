@@ -13,6 +13,7 @@ The five objectives are voyage time (VT), energy consumption (EC), mean ship mot
 | [S1](data/Supplementary_Data_S1.csv) | 10,800 paired voyage results at 60 and 120 CPU s |
 | [S2](data/Supplementary_Data_S2.csv.gz) | 28,800 observations across four budgets and 72 input routes. The scripts read the compressed CSV directly. |
 | [S3](data/Supplementary_Data_S3.csv) | 2,592 comparisons from 648 ablation runs at four budgets |
+| [S4](data/Supplementary_Data_S4.csv.gz) | 138,533 ordered waypoints for 4,825 distinct case and path combinations. |
 
 Run these commands from a fresh checkout. The first uses only the Python standard library. The figure command works offline once the packages are installed. Neither step requires Java or a weather download.
 
@@ -22,7 +23,9 @@ python -m pip install numpy==2.0.2 scipy==1.13.1 matplotlib==3.9.4
 python figures/scripts/plot_results.py --out-dir work/figures
 ~~~
 
-Use `python tools/check_release.py --allow-local-build` after creating local work or build directories. The [data guide](data/README.md) explains keys, units, missing records and how to extract the original S2 CSV.
+With the packages in `requirements-tools.txt` installed, run `python analysis/route_checks.py` to reproduce Tables 5 and S10–S12 from S1–S4. The script saves the tables, per-route geometry and response scenarios in `work/route_checks/` without running a search or downloading environmental fields.
+
+Use `python tools/check_release.py --allow-local-build` after creating local work or build directories. The [data guide](data/README.md) explains keys, units, missing records and how to extract the original S2 and S4 CSVs.
 
 ## Build and verify
 

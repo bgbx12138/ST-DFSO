@@ -13,6 +13,7 @@
 | data/Supplementary_Data_S1.csv | 10,800 paired rows across 60 and 120 CPU s, checked against the formal export at the stated rounding |
 | data/Supplementary_Data_S2.csv.gz | 28,800 budget observations plus 72 inputs, matched to the job and departure registries |
 | data/Supplementary_Data_S3.csv | 2,592 records matching the ablation pair table and the corresponding full-method costs in S2 |
+| data/Supplementary_Data_S4.csv.gz | 138,533 ordered waypoints covering all 4,825 distinct case and path keys in verified S2 rows. Grid coordinates checked against the case registry. |
 | config/input_manifest.json | 72 cases and 22 dated field or mask files per case |
 
 Usable ablation pairs at 10, 30, 60 and 120 CPU s were 630, 648, 648 and 648. The 18 missing 10 CPU s pairs depend on two full ST-DFSO runs without a paid observation inside that budget. Their job IDs are R03_DEC25_B_3_VT_CB, R03_SEP25_B_1_VT_CB. The missing values were preserved.
@@ -21,7 +22,7 @@ The formal comparison summary, route-event table, season and leave-one-route-out
 
 ## Public data and figure checks
 
-The [data guide](data/README.md) explains the scope of each field. S2 expands to the original CSV without any change in its bytes. The release check matches all 21,600 formal comparisons to the individual S2 observations and verifies the rounded S1 results. The 26 unavailable observations at 10 CPU s affect 38 of the 5,400 formal pairs at that budget. All three later budgets have complete coverage.
+The [data guide](data/README.md) explains the scope of each field. Each of S2 and S4 expands to the original CSV without any change in its bytes. The release check matches all 21,600 formal comparisons to the individual S2 observations and verifies the rounded S1 results. The 26 unavailable observations at 10 CPU s affect 38 of the 5,400 formal pairs at that budget. All three later budgets have complete coverage.
 
 Recomputing the 432 MMC route, departure, comparator and budget means used in the graphical analysis agreed with the archived means to within 10⁻¹² percentage points. Five window ILS comparisons changed sign between 60 and 120 CPU s. One additional comparison changed from a tie to a loss.
 
@@ -80,5 +81,6 @@ The release_files.sha256 file lists the approved files. The check_release.py too
 | src/main/python/vessel_response/r1_fk_cross_closure_v1/quadrature_geometry_s2.npz | 1,696,199 |
 | figures/scripts/fig7_dual_case_bundle.json | 1,174,450 |
 | data/Supplementary_Data_S2.csv.gz | 897,174 |
+| data/Supplementary_Data_S4.csv.gz | 577,249 |
 | config/formal_jobs.csv | 497,915 |
 | data/ablation_paired.csv | 478,885 |

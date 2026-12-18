@@ -112,6 +112,7 @@ def report(allow_local_build=False):
                 if name not in (
                     "data/formal_paired_inputs.csv.gz",
                     "data/Supplementary_Data_S2.csv.gz",
+                    "data/Supplementary_Data_S4.csv.gz",
                 ):
                     raise ValueError("Unexpected compressed data: " + name)
                 with gzip.open(path, "rt", encoding="utf8") as handle:
@@ -131,8 +132,32 @@ def report(allow_local_build=False):
     return current
 
 
+def check_waypoints(rows):
+    """Verify the complete S2 path key set, waypoint order and grid conversion."""
+    areas = {c["id"]: c["area"] for c in read("config/registry.json")["cases"]}
+    expected = {}
+    for row in rows:
+        if row["observation_status"] == "verified":
+            key = row["case_id"], row["path_id"]
+            count = int(float(row["waypoints"]))
+            assert expected.setdefault(key, count) == count
+    seen = Counter()
+    with gzip.open(ROOT / "data/Supplementary_Data_S4.csv.gz", "rt", encoding="utf8") as stream:
+        for point in csv.DictReader(stream):
+            key = point["case_id"], point["path_id"]
+            seen[key] += 1
+            assert key in expected and int(point["waypoint_index"]) == seen[key]
+            south, north, west, east = areas[key[0]]
+            lat = south + int(point["grid_i"]) / 12
+            lon = west + int(point["grid_j"]) / 12
+            assert south <= lat <= north and west <= lon <= east
+            assert abs(float(point["latitude_deg"]) - lat) < 1e-10
+            assert abs(float(point["longitude_deg"]) - lon) < 1e-10
+    assert seen == expected and len(seen) == 4825 and sum(seen.values()) == 138533
+
+
 def check_supplementary(formal, paired, cases):
-    """Match S1, S2 and S3 to the job tables and to the independent analysis inputs."""
+    """Match S1–S4 to the job tables and to the independent analysis inputs."""
     names = {"CB": "ST-DFSO", "ILS": "window ILS", "ACO": "ACO", "IAFSA": "IAFSA"}
     budgets = ("10", "30", "60", "120")
     objectives = {"VT": "time_h", "EC": "energy_GJ", "MMC": "MMC", "CEV": "CEV", "CC": "CC"}
@@ -144,6 +169,7 @@ def check_supplementary(formal, paired, cases):
     departures = {r["id"]: f"{r['date']}T{r['hour']:02d}:00:00Z" for r in cases}
     rows = text_table("data/Supplementary_Data_S2.csv.gz")
     assert len(rows) == 28872
+    check_waypoints(rows)
     inputs, observations = set(), {}
     unavailable = Counter()
     for row in rows:

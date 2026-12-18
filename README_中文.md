@@ -11,6 +11,7 @@ ST-DFSO 在既有航线的基础上，利用随时间变化的风、浪和流改
 | [S1](data/Supplementary_Data_S1.csv) | 在 60 和 120 CPU 秒下，ST-DFSO 与三种对照算法的 10,800 组配对结果。 |
 | [S2](data/Supplementary_Data_S2.csv.gz) | 7,200 次运行的 28,800 条预算记录及 72 条输入航线基准。脚本直接读取无损压缩的 CSV。 |
 | [S3](data/Supplementary_Data_S3.csv) | 648 次消融运行在四档预算下的 2,592 条配对记录。 |
+| [S4](data/Supplementary_Data_S4.csv.gz) | 4,825 个工况与路径组合，含 138,533 个按顺序排列的航点。 |
 
 在刚克隆的仓库根目录执行以下命令。第一条只用 Python 标准库。安装绘图依赖后即可离线出图，无需 Java、下载海况数据或重新运行搜索。
 
@@ -20,7 +21,9 @@ python -m pip install numpy==2.0.2 scipy==1.13.1 matplotlib==3.9.4
 python figures/scripts/plot_results.py --out-dir work/figures
 ~~~
 
-生成工作目录或编译产物后，请用 `python tools/check_release.py --allow-local-build` 复核。S2 解压后与随稿 CSV 逐字节一致。[数据说明](data/README.md) 列出了提取命令和字段含义。S2 的 EC 目标值使用焦耳，`energy_GJ` 使用吉焦。10 秒内没有完整评价结果的记录保持为空。
+安装 `requirements-tools.txt` 中的依赖后，运行 `python analysis/route_checks.py`。脚本直接读取 S1–S4，在 `work/route_checks/` 生成表 5、S10–S12、逐条航线几何结果及各响应放缩情景。无需下载环境场或重跑搜索。
+
+生成工作目录或编译产物后，请用 `python tools/check_release.py --allow-local-build` 复核。S2、S4 解压后与随稿 CSV 逐字节一致。[数据说明](data/README.md) 列出了提取命令和字段含义。S2 的 EC 目标值使用焦耳，`energy_GJ` 使用吉焦。10 秒内没有完整评价结果的记录保持为空。
 
 ## 安装与核对
 
